@@ -1,0 +1,26 @@
+Snapshot verified 1021
+> /usr/bin/python3 -B pruebas/reproducir.py
+OK audit_16_24b.log
+OK 16 24 classes 30 jobs 54 frames 3195609 covers 427254524 91ef853205ffad6c03dc7e3c7f16bc2a6558296979fa8fe9eb50877a270fd031
+OK audit_25_26.log
+OK 25 26 classes 12 jobs 42 frames 79958682 covers 702500947 1dcd9b941fe7498696681dd11db939e61e2991f13cc98efdb549f3d58bf9cd16
+OK joint84 estados registrados 13715
+OK joint85 estados registrados 311897
+OK joint86 estados registrados 678574
+OK joint87 estados registrados 343392
+OK joint89 estados registrados 8699
+OK joint90 estados registrados 256356
+OK masa
+OK cross_count.log
+OK profile_bound.log
+OK jump4
+OK forest_cover.log
+OK linkfinal.log
+OK profile25.log
+OK profile27.log
+OK profile29.log
+OK profile32.log
+OK diamond83.txt
+OK joint88.txt
+OK. Comprobaciones solicitadas completadas. La justificación matemática está en ACTIVE_PROOF.md y AUDIT.md.
+

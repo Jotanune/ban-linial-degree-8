@@ -1,0 +1,1178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Internal Partitions of 8-Regular Graphs},
+  pdfsubject={A computer-assisted proof with a complete Lean 4 formalization},
+  pdfkeywords={regular graphs, internal partitions, Ban-Linial, Lean 4},pdfauthor={Javier Núñez Gallego-Albertos}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\epsilon}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title{Internal Partitions of 8-Regular Graphs}
+\author{Javier Núñez Gallego-Albertos}
+\date{\small Manuscript for independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof that every finite simple 8-regular
+graph on at least 16 vertices has a nontrivial partition in which each
+vertex has at least four neighbours in its own part.  Assuming that any
+two induced subgraphs of minimum degree four intersect, we minimize a cut
+over pairs of 4-degenerate sets.  The extremal cut gives a triangle whose
+vertices each have three neighbours on either side of it.  Two elimination
+orders bound the order of the graph.  A refinement using maximum induced
+edge counts leaves three parameter ranges.  The final computation treats
+these ranges in two searches, one for each parity.  It records the
+adjacencies of a growing set of vertices and counts their neighbours in
+two remaining sets.  In each search all branches end with at most
+fourteen recorded vertices.  A separate finite verification covers
+orders 16 through 26.  A Lean~4 formalization proves the same
+theorem using a different reduction to seven finite certificates.
+\end{abstract}
+
+\section{The result and the scope of the proof}
+
+For a graph \(G=(V,E)\), an \emph{internal partition} is a partition of
+\(V\) into two nonempty sets in which every vertex has at least as many
+neighbours in its own set as in the other set.
+
+\begin{theorem}\label{thm:main}
+Every finite simple 8-regular graph \(G\) of order \(n\ge16\) has two
+disjoint nonempty vertex sets each inducing a subgraph of minimum degree
+at least four.  Consequently \(G\) has an internal partition.
+\end{theorem}
+
+This is the degree-eight case of Ban and Linial's Conjecture~4
+\cite[p.~13 of the preprint]{BL}.  For even degree \(d\) the proposed
+threshold is \(2d\).  Shapko, Yurov, Iarochkin, Mamleev and Solganik
+\cite{SYIMS} give counterexamples at this threshold for every even
+\(d\ge10\).  Their Proposition~8.1 treats \(d=8,\ n=16\), and their
+Problem~8.3 asks about the remaining orders from 17 through 499999.
+Lin and Zeng \cite[Theorems~1.2 and~1.3]{LZ} give a large-order
+result with threshold \(10^7\).  Ferudun \cite[Theorem~1]{F} gives
+the bound \(500000\) by a further round of degree peeling.
+The large-order results concern cohesive sets in both parts of a
+minimum bisection.  We make no assertion about every minimum bisection,
+and we impose no relation between the sizes of the two parts.
+
+The distinction between finding two sets and finding the partition is
+minor but useful.  Call a nonempty vertex set a \emph{core} if its
+induced subgraph has minimum degree at least four.  We do not require
+maximality.  If two disjoint cores are given, put them on opposite sides
+and extend them to a partition maximizing the number of internal edges
+with these assignments fixed.  Each fixed vertex has four neighbours
+on its side.  A free vertex with at most three such neighbours could
+change sides and gain at least two internal edges.  This proves the
+extension assertion.  Conversely the parts of any internal partition
+are disjoint cores.
+
+\subsection*{How to read the proof}
+The English supplement \file{PAPER/supplement.pdf} forms part of the proof.
+The corrected crossing argument in this edition applies to the common
+part of A60 and A61. See \file{FINAL_PROOF/P11_CORRECTION.md}.
+The identifiers P1--P40 below refer to sections of the supplement.
+We give the extremal construction, the crossing argument, the first
+degree-layer estimate and the final finite induction here.  We use
+the detailed generation rules for small orders and the longer numerical
+and local incidence lemmas of the supplement as specified in
+Sections~\ref{sec:small} and~\ref{sec:reduction}.  These are necessary
+parts of the proof.  The final induction, designated H97 in the
+accompanying files, starts directly at P40.  It does not use any of
+P41--P90.  No numerical threshold from the literature enters the proof.
+Section~\ref{sec:lean} explains how the formal proof relates to this
+argument and which computations require trust in native evaluation.
+
+\section{Extremal cuts and a common triangle}\label{sec:frame}
+
+Suppose throughout the proof that \(G\) is a counterexample of
+minimum order among those on at least 16 vertices.  Write
+\(n=2m+\eps\) with \(\eps\in\{0,1\}\).  For \(T\subseteq V\), let
+\(e(T)\) count its induced edges, \(d_T(x)\) count the neighbours of
+\(x\) in \(T\), and \(\comp T=V\setminus T\).  We write \(e(T,U)\) for
+the number of edges between disjoint sets, \(T_i=\{x\in T:d_T(x)=i\}\)
+and \(T+x,T-x\) for insertion and deletion.  A plus sign between
+disjoint sets denotes union.  The convenient unit for cuts is
+\begin{equation}\label{eq:p}
+ p(T)=4|T|-e(T)=\tfrac12 e(T,\comp T)=p(\comp T).
+\end{equation}
+In particular \(p(T-x)-p(T)=d_T(x)-4\) for \(x\in T\).
+
+A graph is \(j\)-degenerate if every nonempty induced subgraph has a
+vertex of degree at most \(j\).  Successive deletion of such vertices
+gives an elimination order.  A set is 3-degenerate precisely when it
+contains no core.  Thus the complement of any set containing a core
+is 3-degenerate.  On \(t\ge3\) vertices a 3-degenerate graph has at
+most \(3t-6\) edges, by summing the numbers of later neighbours.
+For a core \(S\) with \(|\comp S|\ge3\), this gives
+\[
+ 2|\comp S|+12\le e(S,\comp S)\le4|S|.
+\]
+The resulting bound
+\begin{equation}\label{eq:mass}
+ 3|S|\ge n+6
+\end{equation}
+also holds when \(|\comp S|\le2\) by the order assumption.
+
+\subsection{The induced edge profile}
+
+Put \(f(t)=\max_{|T|=t}e(T)\) and \(a_t=f(t)-f(t-1)\) for \(1\le t\le n\).
+A set attaining \(f(t)\) will be called a maximizer of order \(t\).
+
+\begin{lemma}[P1--P2]\label{lem:profile}
+One has \(a_t\le3\) for \(t\le m\), \(a_{m+1}=4\) if \(\eps=1\),
+and \(a_t\ge5\) for \(t>m+\eps\).  If \(T\) is a maximizer, then
+\(d_T(x)\ge a_t\) for \(x\in T\) and \(d_T(y)\le a_{t+1}\) for
+\(y\notin T\), whenever the respective differences are defined.
+In particular the function
+\[
+ h(t)=3t-6-f(t),\qquad 3\le t\le m,
+\]
+is nonnegative and nondecreasing.
+\end{lemma}
+\begin{proof}
+Insertion and deletion give the two degree inequalities.  Complementation
+in \eqref{eq:p} gives
+\(f(n-t)=f(t)+4(n-2t)\), hence \(a_{n+1-t}=8-a_t\).
+If \(a_t\ge4\), a maximizer is a core.  When \(t<n\) its complement
+has a vertex with at most three neighbours there, so \(a_{t+1}\ge5\).
+Iteration for \(t\le m\) would give \(a_{n+1-t}\ge5\), a contradiction.
+Symmetry gives the other assertions about differences, and \(f(3)\le3\)
+starts the assertion about \(h(t)\).
+\end{proof}
+
+Write \(h=h(m)\).  Every 3-degenerate set \(T\) of order \(t\ge m\)
+satisfies
+\begin{equation}\label{eq:propagate}
+ p(T)\ge t+6+h .
+\end{equation}
+Indeed, delete down to \(m\) vertices, losing at most three edges per
+step, and apply the definition of \(f(m)\).  This simple extension of
+the profile is important when the final search changes the sizes of
+both parts.
+
+\subsection{A cut with two degeneracy constraints}
+
+Minimize \(p(C)\) over partitions \(V=C+D\) with both sides
+4-degenerate.  The family is nonempty.  An inclusion-minimal core is
+4-degenerate, since its minimum degree is four and all its proper
+subsets are 3-degenerate.  Its complement is 3-degenerate.
+Let \(q\) denote the minimum cut value in these units.
+
+\begin{lemma}[P3]\label{lem:cut}
+At an optimum exactly one side contains a core, and that whole side is
+a core.  Among optima minimize the order \(c\) of the core side \(C\).
+Put \(U=C_4\), \(Y=\{y\in D:d_D(y)\le3\}\).  Both sets are nonempty.
+For each \(u\in U\), \(C-u\) is 3-degenerate and \(D+u\) is a core.
+Every \(y\in Y\) has \(d_D(y)=3\) and sees all of \(U\).
+Each \(u\in U\) has a neighbour in \(U\), and \(C-u+y\) is again an
+optimal core of order \(c\) for all \(u\in U,y\in Y\).
+\end{lemma}
+\begin{proof}
+If both parts were 3-degenerate, moving a vertex of own degree at
+most three would decrease the cut value and keep both parts
+4-degenerate.  The same move from the side containing a core shows
+that its minimum degree is at least four.  Degeneracy gives \(U,Y\ne
+\varnothing\).  Moving \(u\) costs zero and is admissible.  The
+minimality of \(c\) forces the core to be on the other side.  All
+claims about \(Y\) follow from the minimum degree of \(D+u\).
+As \(C-u\) has a vertex of degree at most three, \(u\) has a neighbour
+in \(U\).  Finally \(y\) has four neighbours in \(C-u\).  Inserting
+it there restores degree four at every affected member of \(U\).
+Both new parts are 4-degenerate and the value is unchanged.
+\end{proof}
+
+In particular \(2\le |U|\le5\) and \(c\le n-c+1\).  Choose the
+optimum of order \(c\) with \(r=|U|\) as small as possible.  For
+\(y\in Y\) put \(H=C+y,\ X=D-y,\ N=c+1\).  We call such an \(H\)
+a \emph{frame}, and its vertices of degree five \emph{low vertices}.
+Set
+\[
+ g=n+1-2c,\qquad s=q-c-5.
+\]
+By the lemma and \eqref{eq:propagate},
+\begin{equation}\label{eq:frame}
+ \delta(H)\ge5,\quad p(H)=q-1,\quad
+ 2e(H)=6N-6-2s,\quad s\ge g+h,\quad g\ge0.
+\end{equation}
+Here \(|D|\ge m\).  The degree sum in \(C\) gives
+\(r\ge2q-3c\).  Using \(q\ge n-c+6\), we obtain
+\begin{equation}\label{eq:parameters}
+ \left\lceil(2n+7)/5\right\rceil\le c\le
+ \left\lfloor(n+1)/2\right\rfloor,\qquad
+ g\le s\le\left\lfloor(c-5)/2\right\rfloor .
+\end{equation}
+
+\begin{proposition}[P6]\label{prop:triangle}
+In the graph induced by \(H_5\), let \(L\) be the component containing
+\(y\).  Then \(\delta(L)=r\), every edge of \(L\) belongs to a triangle
+in \(L\), and \(|L|\le14\).  For any such triangle \(K\), the sets
+\(A=H-K\) and \(B=X\) are 3-degenerate.  Each vertex of \(K\) has
+three neighbours in \(A\) and three in \(B\).
+\end{proposition}
+\begin{proof}
+Starting with \(H-y=C\), apply the exchange in Lemma~\ref{lem:cut}
+along a path in \(L\).  At each \(v\in L\), the core \(H-v\)
+is optimal of order \(c\), and its degree-four set is precisely
+\(N_L(v)\).  This gives the minimum degree by the tie-breaking rule
+at \(y\).  The absence of isolated vertices in each \(N_L(v)\) gives
+the triangles.  Removing two adjacent vertices of \(L\) from \(H\)
+leaves a 3-degenerate set by Lemma~\ref{lem:cut}, which also proves
+the claim for \(A\).  The counts at \(K\) follow from regularity.
+
+Choose \(x\in X\) of degree at most three in \(X\).
+Every \(X+v\), \(v\in L\), has minimum degree three.  If \(d_X(x)=2\),
+then \(x\) sees all of \(L\), giving \(|L|\le6\).  Otherwise
+\(d_X(x)=3\) and \(S=N(x)\cap L\) has size at most five.
+For each \(v\in L-S\), apply the lemma to \(H-v\) to see that
+\(N_L(v)\subseteq S\).  Each vertex of \(S\) adjacent to \(L-S\)
+also has a neighbour in \(S\), by triangulation.  Hence
+\(r|L-S|\le4|S|\).  Equality with \(|S|=5\) would give a 1-regular
+graph on five vertices.  Since \(r\ge2\), the stated bound follows.
+\end{proof}
+
+\section{Orders 16 through 26}\label{sec:small}
+
+\begin{proposition}[Finite verification P10]\label{prop:small}
+There is no counterexample of order \(16\le n\le26\).
+\end{proposition}
+\begin{proof}
+We give the covering argument and the results of the two finite
+checks.  The full specifications, including additional pruning tests
+and the subdivision of the runs, are in P9--P10 of the English supplement.
+
+For every pair in \eqref{eq:parameters}, the counts of degrees in a
+frame satisfy \(n_6+2n_7+3n_8=N-6-2s\), with all other degrees five.
+The distinguished component has between three and
+\(\min(14,n_5)\) vertices.  Within each allowed degree sequence,
+group the vertices by the root \(y\), membership in \(L-\{y\}\),
+the other low vertices, and the higher degrees.  For the first
+generator, assign weights \(w_i=(N+1)^{N-i}\), \(0\le i<N\),
+and maximize \(\sum_{i,j}w_iw_j A_{ij}\) over permutations
+within these groups, where \(A\) is the adjacency matrix.
+For \(i<j\) in the same group, interchanging them changes the
+sum by
+\[
+ 2(w_i-w_j)\sum_{a\notin\{i,j\}}w_a(A_{ja}-A_{ia}).
+\]
+The term on the edge \(ij\) cancels.  Each weight exceeds the
+sum of all subsequent weights.  At the first unequal column
+outside the pair, row \(i\) must therefore have the one.
+By symmetry, when processing row \(r<i<j\), columns with the
+same type and identical earlier entries have their ones first.
+Trying every feasible number of ones in each block retains
+a representative of each required type.  For orders 25 and 26 the second generator
+finishes the low rows first and constructs the remaining rows by
+eliminating vertices of \(H-K\).  The residual degree equals the
+prescribed degree less the already determined neighbours outside the
+residual set.  The elimination can always use a vertex of degree at
+most three.  The sum of the shortfalls from
+\(\min(3,|R|-1)\), for successive residual sets \(R\), is \(s\)
+since \(e(H-K)=3(N-3)-6-s\).
+
+Here is one useful pruning argument.  A low vertex is called
+\emph{active} if its removal leaves a 4-degenerate graph.  Every
+induced subgraph of minimum degree five meeting a component of
+\(H_5\) contains the whole component, so activity is constant on
+components.  The component \(L\) is active.  If a different
+component \(T\) is inactive, \(H-T\) contains a subgraph of minimum
+degree five.  Thus \(X+T\) is 3-degenerate.  Since each member of
+\(T\) has three neighbours in \(X\), this gives \(e(T)\le s-g\).
+For a tree component this argument always applies, because every
+active component has minimum degree two by Lemma~\ref{lem:cut}.
+P9 gives the additional activation and size tests.
+
+After the frame has been constructed, the remaining vertices form
+a 3-degenerate set.  Expose one of minimum remaining degree at a
+time.  If \(b\) vertices and \(e\) edges remain, a new vertex has
+at least \(\max(5,9-b,8-\lfloor2e/b\rfloor)\) neighbours already
+placed.  Every available choice of incidences is considered subject
+to the necessary degree bounds and the forced exchanges of
+Lemma~\ref{lem:cut} and P7.  The search checks visible cores against
+\eqref{eq:mass} and the profile.  At leaves where all edges have
+been assigned, the final test checks nonconstant two-colour assignments up to
+interchanging the colours.  The two generators give the following
+counts.  Frames in the table need not be pairwise nonisomorphic.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+Orders & Classes & Jobs & Frames & Surviving candidates\\ \hline
+16--24 & 30 & 54 & \(3\,195\,609\) & 0\\
+25--26 & 12 & 42 & \(79\,958\,682\) & 0
+\end{tabular}
+\end{center}
+The corresponding numbers of first extensions passing the cover
+test are \(427\,254\,524\) and \(702\,500\,947\).  The coverage
+checks require completion of every assigned job.  These checks and
+the proof of the remaining generator tests in P10
+establish the proposition.
+\end{proof}
+
+\section{Crossing two elimination orders}\label{sec:cross}
+
+We now assume \(n\ge27\).  Keep the triangle and the two sets of
+Proposition~\ref{prop:triangle}.  Write \(a=|A|=c-2\),
+\(b=|B|=a+g\), so that
+\[
+ n=2a+3+g,\qquad q=a+7+s,\qquad p(B)=q-1 .
+\]
+The next bound is independent of the small-order computation.
+
+\begin{proposition}[P11]\label{prop:cross}
+Every counterexample satisfies \(n\le125+g-2s\le125\).
+\end{proposition}
+\begin{proof}
+Fix 3-degeneracy orders of \(A\) and \(B\).  Their prefixes \(P,Q\)
+of lengths \(i,j\) define two sets
+\[
+ Z=K+P+Q,\qquad W=K+P+(B-Q).
+\]
+The proof uses the simultaneous behaviour of the two cuts.  We first
+control the contributions from edges internal to the two ordered sets.
+
+\paragraph{Adjusting the second set.}
+For any \(z\in K\) write \(K-z=\{u,v\}\).  The partitions
+\[
+ (A+u+v,B+z),\qquad (A+z,B+u+v)
+\]
+are optimal with the core on the first and the second side,
+respectively, by Lemma~\ref{lem:cut}.  Repeatedly move from \(B\) to
+\(A\) a vertex of degree at most four in the union of \(K\) and
+the current remainder of \(B\).  Such a vertex has exactly four
+neighbours there and none in \(K\), since every pair of \(K\)
+together with the remainder is a core.  The moves preserve both
+displayed optimum values and 4-degeneracy.  In the first partition
+the receiving side remains a core.  In the second the receiving side
+still has \(z\) of degree three, so the other side is a core.
+This proves the assertion inductively for all three choices of \(z\).
+Writing \(S\) for the vertices moved and \(R=B-S\), we have
+\[
+ |S|\le g,\quad H'=K+R,\quad \delta(H')\ge5,\quad
+ p(H')=q-1,\quad X'=A+S\ \text{is 3-degenerate}.
+\]
+The bound on \(|S|\) follows by comparing \(|R|+2\) with \(c\).
+
+\paragraph{The low layers.}
+For any subset \(F\) of the low vertices of \(H\), one has
+\(e(F)-|F|\le13\).  Indeed an active component consists of vertices
+whose removal gives an optimal core of size \(c\).  The same exterior
+vertex \(x\) used in Proposition~\ref{prop:triangle} therefore covers
+the edges of all active components.  If it sees them all, their union
+has order at most six.  Otherwise the cover has at most five vertices
+and no isolated vertex in its own induced graph, by triangulation.
+It accounts for at most \(5\cdot5-3=22\) edges.  Combining this with
+maximum degree five gives the bound on the active part.  P9 shows
+that inactive components are trees.
+
+For \(H'\) the bound on \(e(F)-|F|\) is 14.  Here are the details.
+Define activity by the same removal condition in \(H'\).  The
+vertices of \(K\) are active.  For an inactive component \(T\),
+\(X'+T\) is 3-degenerate as before.  Adding \(v\in K\) gives a
+4-degenerate side whose opposite side is contained in \(H'-v\).
+The value \(q+|T|-e(T)\) is at least \(q\), so \(e(T)\le |T|\).
+Choose \(x\in X'\) with \(d=d_{X'}(x)\le3\).  Each induced cycle of
+the active part contains at least \(5-d\) neighbours of \(x\).
+In fact, remove any vertex \(w\) from this cycle to leave a path
+\(J\).  The cut with side \(X'+J\) has value \(q-1+|J|-e(J)=q\).
+It is admissible by removing the path endpoints successively, and
+the opposite side is contained in \(H'-v\) for \(v\in J\).  The
+opposite side has \(w\) of degree three.  Thus \(X'+J\) is a core
+for every omitted \(w\), proving the claim.
+In particular \(d\ge2\) by using \(K\).  Delete at most four of
+the active neighbours of \(x\), including two of \(K\), so as to
+leave at most \(4-d\) such neighbours.  What remains is a forest.
+Deleting \(k'\le4\) vertices in this way costs at most \(5k'-1\)
+edges.  A nonempty forest has fewer edges than vertices, giving
+excess at most \(4k'-2\le14\).  The empty case is immediate.
+This excess bound passes to subsets, since in each connected
+component with a cycle one can enlarge a nonempty subset by adding
+successive neighbours without decreasing its excess.
+
+\paragraph{Prefix estimates.}
+For a prefix \(P\) of the order on \(A\) put
+\[
+ D_P=\sum_{v\in P}(3-d_{\rm later}(v)),\qquad
+ \lambda_P=\sum_{v\in P}(6-d_{K+A}(v)).
+\]
+The later neighbours are counted only within \(A\).  Use the same
+notation for \(B\) and for the order it induces on \(R\).
+Counting earlier neighbours and then boundary edges gives
+\begin{align*}
+ e(K+P)&=3+3i-\lambda_P+D_P,\\
+ e(K+P,A-P)&=9+\lambda_P-2D_P .
+\end{align*}
+If \(l\) members of \(P\) are low, they have \(2l+D_{P,5}\)
+incidences to earlier vertices or \(K\), where \(D_{P,5}\) denotes
+their contribution to \(D_P\).  At most \(l+13\) come from \(K\)
+and earlier low vertices, by the excess estimate with the three
+edges of \(K\) subtracted.  The others number at most
+\(3(i-l)-D_P+D_{P,5}\).  Hence \(4\lambda_P\le4l\le3i+13-D_P\).
+The analogous estimate on \(R\) has constant 14.
+
+For \(Q_0=Q\cap R,\ Q_1=Q\cap S,\ d=|Q_1|\), one has
+\[
+ D^R_{Q_0}\ge D_Q+d,\qquad e(K+Q)\ge e(K+Q_0)+d .
+\]
+Indeed, in the order of the transfers each member of \(Q_1\) has
+four neighbours remaining in \(B\).  The sum of their original
+degrees in \(B\) is at least \(4d+e(Q_1)\).  Subtract the sum
+\(3d-D_{Q,1}\) of their later degrees in the fixed elimination
+order, then subtract \(e(Q_1)\) for earlier neighbours within
+\(Q_1\).  The remaining \(d+D_{Q,1}\) or more incidences come from
+earlier vertices in \(Q_0\), giving both inequalities.  Therefore
+\[
+ \lambda_Q\le2d+\lambda^R_{Q_0}+D_Q-D^R_{Q_0}
+ \le(3j+14-D_Q)/4.
+\]
+Writing \(t=i+j\) and using \(e(K,Q)\le9\), we obtain
+\begin{equation}\label{eq:width}
+ e(K+P,A-P)+e(Q,B-Q)\le18+(3t+27)/4.
+\end{equation}
+
+\paragraph{Choosing the two prefixes.}
+For each \(j\) let \(u(j),v(j)\) be the least \(i\) for which \(Z,W\),
+respectively, contain a core.  Both exist since \(H\) is a core.
+The first is nonincreasing and the second nondecreasing.  Since
+\(K+B\) contains a core, \(u(0)>v(0)=0\) and
+\(v(b)>u(b)=0\).  If they agree, their common value is positive.
+Indeed, at \(i=0\) each core would require at least two vertices of
+\(K\).  A common vertex of \(K\) would need at least two neighbours
+in each of \(Q,B-Q\), but has just three in \(B\).
+Choose \(i\) one below the common value.  Both \(Z,W\) are
+3-degenerate.  Both complements become 3-degenerate after removal
+of the next vertex of \(A\).
+
+Otherwise choose adjacent indices with \(u(j)>v(j)\) and
+\(u(j+1)<v(j+1)\), and put
+\[
+  i=\min\{u(j),v(j+1)\}-1.
+\]
+Both entries of the minimum are positive. Thus \(Z\) and
+\(W\) minus the next vertex of \(B\) are 3-degenerate.
+If the minimum is \(u(j)\), adding the next vertex of \(A\)
+to \(Z\) creates a core. Otherwise \(i\ge u(j+1)\), so adding
+the next vertex of \(B\) does so. In either case the complement
+of \(Z\) becomes 3-degenerate upon removing the vertex added.
+
+If \(i\ge v(j)\), then \(W\) contains a core and its complement
+is 3-degenerate. If \(i<v(j)\), the inequalities
+\(v(j)<u(j)\) and \(v(j)\le v(j+1)\) give \(i+1=v(j)\).
+Here \(W\) is 3-degenerate and adding the next vertex of \(A\)
+creates a core. The two cuts need not change status at the same
+vertex. Each cut is admissible and \(p(Z)\ge\max(q,9+t)\).
+Counting the two cuts together gives
+\[
+ p(Z)+p(W)=p(B)+e(K+P,A-P)+e(Q,B-Q).
+\]
+Each edge between \(B\) and \(K+A\) is cut once, and the two
+displayed internal boundaries are cut twice.  Equation~\eqref{eq:width}
+now gives \(\max(q,9+t)+1\le18+(3t+27)/4\).
+It follows that \(t\le59\) and \(q\le68\), whence \(a+s\le61\).
+Substituting in \(n=2a+3+g\) proves the proposition.
+\end{proof}
+
+\section{Reduction to three parameter ranges}\label{sec:reduction}
+
+This section identifies the precise inputs from the longer portion
+of the supplement.  We include the first incidence argument because
+it explains why a potentially large gap between the cut optimum
+and the edge profile leaves only two possibilities.
+
+\subsection{Refining the crossing bound}
+
+We use the sharpened bound \(n\le105\) of P12.  We derive it
+directly from the incidence inequalities.  In the crossing
+above put \(u=|S|\) and \(d=|Q\cap S|\).  Let \(l,i'\) count low
+and higher-degree vertices in \(P\), and \(k',j'\) the corresponding
+counts in \(Q_0\).  A low vertex has degree five in the frame used
+on its side.  Counting as in the proof of
+Proposition~\ref{prop:cross} gives
+\[
+ p(Z)+p(W)\le q+17+l+k'+d,\quad
+ p(Z)\ge9+l+i'+k'+j'+d.
+\]
+In particular \(i'+j'\le8\).  The sharper bounds on low vertices
+use a function \(E(l,r',\rho')\) bounding the number of edges on
+\(K\) and \(l\) other low vertices, where \(r'\) is the excess
+of the frame order over \(c+1\) and \(\rho'\) is the deficit
+\(3|X'|-6-e(X')\) of its exterior.  The two required tests are
+\begin{align*}
+ 2l+3&\le3i'+E(l,0,s-g),\\
+ 2k'+3+d&\le3j'+E(k',g-u,s-u).
+\end{align*}
+In a minimum-order frame and for \(n>93\), the active low
+vertices contribute at most 21 edges and have excess at most ten.
+Each tree component of the other low vertices has order at most
+\(\rho'+1\).  Thus, putting \(M=l+3-z\), P12 uses
+\[
+ E(l,0,\rho')=
+ \max_{3\le z\le l+3}\left\{
+ \min(21,z+10,\lfloor5z/2\rfloor)
+ +\left\lfloor\frac{M\rho'}{1+\rho'}\right\rfloor\right\}.
+\]
+For \(r'>0\), P12 bounds the active contribution by removing
+up to five neighbours of a low-degree exterior vertex.  The
+remaining forest has component orders at most \(r'+1\).
+The formula for this case and the proof of both bounds are in P12.
+The final inequality there, with \(\Delta=k'+j'+d-l-i'\), is
+\[
+ a\le10+l+k'+d-s-\max(0,\Delta-2-s,g-3-s-\Delta).
+\]
+Suppose \(n=2a+3+g\ge106\).  Put \(t=s-g\),
+\(x=3i'+10-l\) and \(r_0=8-i'-j'\).  The active contribution
+\(A\) in the first row satisfies
+\((1+t)A\le21+t(z+10)\).  Adding \(Mt\) gives
+\[
+ (1+t)(2l+3-3i')\le21+t(l+13),\qquad x(t+2)\ge3i'+2.
+\]
+Hence \(x\ge1\).  For the second row we need only \(k'+d\le3j'+14\),
+since the active contribution is at most \(z+14\) and the remaining
+contribution at most \(M\), with \(k'\) replacing \(l\).
+Using the first two terms of the penalty separately yields
+\[
+ a\le58-3r_0-x-g-t,\qquad a\le24+8i'-2x+r_0.
+\]
+As \(2a+g\ge103\), the first inequality bounds \(g\) from above.
+Substituting in the second gives
+\[
+ 2x+g+2t+6r_0\le13,\qquad 16i'\ge42+6x+4r_0+2t.
+\]
+Thus \(x+t\le6\) and \(3i'+2\le x(8-x)\le16\), so \(i'\le4\).
+If \(i'\le3\), then \(x=1\) and \(t=r_0=0\), forcing both
+\(i'=3\) and \(i'=0\).  If \(i'=4\), then \(3x+t\le11\).
+For \(x=1,2,3\) the two bounds on \(t\) give \(x(t+2)\le7,12,12\),
+respectively, whereas \(3i'+2=14\).  This proves \(n\le105\).
+
+\subsection{The first adjacent pair of low vertices}
+
+Set
+\[
+ q_0=m+6+h,\qquad \rho=s-g-h,\qquad
+ k=q-q_0=n-c-m+\rho .
+\]
+Both \(\rho,k\) are nonnegative by \eqref{eq:frame}.  A maximizer
+\(X\) of order \(m-1\) has 3-degenerate induced graph, since its
+complement \(J\) has minimum degree five.  There is a degree-five
+vertex in \(J\), since the sum of \(6-d_J(v)\) over \(J\) is
+\(8-2\eps+2h(m-1)>0\).  Adding that vertex to \(X\) proves
+\(h(m-1)=h\).  The same computation at \(m-2\) gives
+\(4-2\eps+2h(m-2)>0\) and hence
+\begin{equation}\label{eq:shortplateau}
+ h(m-2)=h(m-1)=h.
+\end{equation}
+
+\begin{lemma}[P15--P16]\label{lem:first}
+For \(27\le n\le105\) one has
+\[
+ k\in\{0,1\},\qquad c=m+\eps-k,\qquad
+ g=1-\eps+2k,\qquad s=g+h .
+\]
+\end{lemma}
+\begin{proof}
+Start with \(X,J\) of orders \(m-1,m+\eps+1\) as above.
+As long as the low vertices in \(J\) are independent, one may
+transfer one to \(X\), preserving minimum degree five in \(J\).
+The set \(X\) remains 3-degenerate with \(p(X)=|X|+6+h\).
+If two low vertices \(u,v\) are adjacent at order \(t=|X|\),
+\(X+u+v\) has value \(t+7+h\), too small for 3-degeneracy
+by \eqref{eq:propagate}.  It is 4-degenerate by removing \(u,v\)
+in turn.  Its complement is 3-degenerate, so \(t+7+h\ge q\).
+In case of equality, \(J-u\) is a core with value \(q\), and
+is 4-degenerate by deleting \(v\) first.  It has order \(c-\rho\),
+forcing \(\rho=0\).
+
+We show that an edge occurs either initially or after some one
+transfer.  Otherwise, put \(F=J_5,\ p=|F|,\ M=|J|\) in the initial
+complement, and \(D=8-2\eps+2h\).  Then
+\(p=D+|J_7|+2|J_8|\).  Each vertex of \(J_6\) has at most one
+neighbour in \(F\), since removing one of two would expose a low
+edge.  Let \(L\) consist of those with one such neighbour, called
+their parent, and put \(l=|L|\), \(r_v=d_F(v)\).
+Two members of \(L\) with the same parent cannot be adjacent.
+Any two parents may be removed, retaining minimum degree five.
+Every low edge after the two removals lies in a low triangle.
+Indeed, transferring its endpoints to the enlarged \(X\) produces
+a core by the preceding calculation.  Without a common low
+neighbour, the opposite part would still have minimum degree four.
+
+In particular \(r_v\le6\) for \(v\in J_7\), since otherwise
+removing two of its seven independent neighbours would leave
+an edge with no possible triangle.  An edge of \(L\) has distinct
+parents.  After they are removed, the third low vertex in a
+triangle on this edge must be an original degree-seven vertex
+adjacent to both parents.  A vertex of \(F\) cannot work by
+uniqueness of the parents, and a degree-six vertex would share
+a parent with an adjacent member of \(L\).  Hence
+\[
+ 2e(L)\le\sum_{v\in J_7}(7-r_v)(6-r_v),\qquad
+ l=5p-\sum_{v\in J_7+J_8} r_v.
+\]
+Counting the available degrees outside \(F+L\) gives
+\[
+ 5l-2e(L)\le6(M-p-l)+(p-D)-(5p-l).
+\]
+Substitution yields
+\[
+ 6M\ge61D+\sum_{v\in J_7}(6-r_v)(r_v+3)
+              +\sum_{v\in J_8}(120-10r_v)\ge61D .
+\]
+This contradicts \(M\le54\) and \(D\ge6\).
+Thus an adjacent pair occurs by \(t=m\), giving \(k\le1\).
+For \(k=1\) the pair must occur at \(m\) and give equality.
+For \(k=0\), \(n-c-m\ge0\) already gives \(\rho=0\).
+The remaining identities follow.
+\end{proof}
+
+\subsection{The incidence estimates used from the supplement}
+
+\begin{proposition}[P16, P19--P29, P32, P36--P40]\label{prop:reduce}
+For \(n\ge27\) the only remaining possibilities have \(k=0\),
+\(g=1-\eps\), \(s=g+h\), and lie in the following ranges.
+\begin{center}
+\begin{tabular}{ccc}
+Parity & \(h\) & Order\\ \hline
+even & 0 & \(28\le n\le82\)\\
+odd  & 0 & \(27\le n\le61\)\\
+odd  & 1 & \(27\le n\le57\)
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+We detail the deductions from the incidence lemmas.  The proofs of
+the case bounds in this subsection, including their finite arithmetic
+checks, are taken from the indicated sections of the supplement.
+Put
+\[
+ t_0=m-1+k,\quad N=c+1,\quad D_*=4k+2h-2\eps.
+\]
+The starting exterior in \eqref{eq:frame} has order \(t_0\) and
+\(p(X)=t_0+6+h\) by Lemma~\ref{lem:first}.  In particular a tree
+component of \(H_5\) must be a single vertex.  Indeed, its addition
+to \(X\) preserves 3-degeneracy by P9, whereas a nontrivial tree
+would violate \eqref{eq:propagate}.  In the adjusted frame the
+corresponding bound on the number of edges of an inactive component
+is \(g-u\).  For \(n\ge37\), \eqref{eq:mass} excludes cores of
+order at most fourteen, so the sharpened count of P12 still applies.
+For \(Z\) at the crossing we have \(p(Z)\ge9+t+h\), either by
+\eqref{eq:propagate} or by \(p(Z)\ge q\).  The total number of
+higher-degree vertices in the two prefixes is now at most \(8-h\).
+P16 uses these changes in \file{pruebas/profile_bound.py} to give
+\(n\le98,\ h\le2-k\), and \(n\le89\) if \(h>0\).
+For \(27\le n\le36\) the earlier incidence inequalities of P16
+give \(k=0\) and \(h<2+\eps\) directly.
+
+The next step in P20--P21 is
+\begin{equation}\label{eq:plateau}
+ h(m-4)=h(m-3)=h(m-2)=h.
+\end{equation}
+We explain the first obstruction to a change in this profile.
+If \(h(m-3)<h\), a maximizer \(T\) of order \(m-3\) has
+complement \(J\) of minimum degree six.  Its total degree excess
+above six is \(2\eps-2h(m-3)\le2\).  Consequently \(F=J_6\)
+has at least fifteen vertices, \(Y=J-F\) has at most two, and
+\(h(m-3)=h-1\).  Adding any member of \(F\) gives a maximizer of
+order \(m-2\).  Two adjacent low vertices in its complement
+would allow the addition of both with seven new edges, contrary
+to \eqref{eq:shortplateau}.  Thus \(F\) is triangle-free.  If an
+edge of \(F\) has no common degree-seven neighbour in \(J\), it
+lies in no 4-cycle of \(F\).  Indeed, deleting the endpoints makes
+the other two vertices of such a cycle adjacent low vertices in
+the complement of a maximizer of order \(m-1\).  They must lie
+in a low triangle, all of whose vertices would be in \(F\).
+
+Let \(B'=N_J(Y)\cap F\) and \(C'=F-B'\).
+An edge in \(C'\) would produce a maximizer of order \(m-1\)
+after insertion of its endpoints into \(T\).  Neither then nor
+after a further low insertion could any vertex of \(Y\) have
+degree five.  Triangulation inside the triangle-free \(F\) is
+impossible, contradicting Lemma~\ref{lem:first}'s first-edge
+argument.  Thus \(C'\) is independent.  The bounds
+\(|B'|\le14,\ 6|C'|\le5|B'|\) imply \(|F|\le25\).
+A vertex in \(C'\) would have six neighbours, each with at least
+three further neighbours in \(F\), all distinct by the cycle
+restrictions.  This forces equality at 25.  Each of its six
+neighbours would then see two members of \(Y\), leaving at most
+two incidences for the remaining vertices of \(B'\), a contradiction.
+Now \(C'=\varnothing\) contradicts \(|F|\ge15\).
+For the further step to \(m-4\), P21 uses the non-returning walk
+count of P8 and the local restrictions on degree-six vertices.
+Only that count from P8 is needed.
+
+For comparison, if \(U\) is a maximizer of order \(m-j\) in
+the interval of \eqref{eq:plateau}, \(j\ge1\), regularity gives
+\begin{equation}\label{eq:population}
+ \sum_{v\in V-U}(6-d_{V-U}(v))=12+2h-4j-2\eps.
+\end{equation}
+At order \(t_0-2\) this is \(D_*\).  At this level the low vertices
+are independent, as they are after removing one low vertex.
+For \(k=1\) the latter assertion uses the fact that an edge at
+order \(m-1\) would give \(k=0\).
+Thus each adjacent degree-six vertex has a unique low neighbour.
+The same removal argument as in Lemma~\ref{lem:first} constrains
+the incidence counts at the next levels.
+
+P22, P24--P25 and P28 apply the crossing estimates when \(g=0\).
+P23, P25, P27, P29 and P32 give the estimates for \(g>0\) in
+orders at least 37.  Together with the smaller orders these
+estimates give the following intermediate table, as tabulated in
+the first pass of audit A60.
+\begin{center}
+\begin{tabular}{ccccc|r}
+\(\eps\)&\(k\)&\(g\)&\(h\)&\(D_*\)&Upper bound on \(n\)\\ \hline
+1&0&0&0&\(-2\)&61\\
+1&0&0&1&0&57\\
+1&0&0&2&2&53\\
+0&0&1&0&0&82\\
+0&0&1&1&2&72\\
+1&1&2&0&2&83
+\end{tabular}
+\end{center}
+
+For precision, we describe the last elimination in P36--P40.
+When \(D_*=2\), write \(J=V-U\) for the complement at order
+\(t_0-2\).  Call its \(p\) vertices of degree five parents, and
+the \(l\) vertices of degree six with a parent children.  Let \(R\)
+be the remaining degree-six vertices, \(r=|R|\), and let \(B,Z\)
+have degrees seven and eight.  Then
+\[
+ p=2+|B|+2|Z|,\qquad
+ r=N+4-2p+|Z|-l,\qquad N\le42 .
+\]
+P36--P39 give \(p\ge4\).  For \(y\in U_3\) mark its five
+neighbours in \(J\).  In \(J+y\) the new parents are \(y\) and
+the unmarked old parents.  P29 bounds their number by four, so
+\(p\le8\).  The bounds of P39 and the first part of P40 would
+give \(44-3p\le r\le27-p\) if \(Z\ne\varnothing\).  Hence
+\(Z=\varnothing\).  P40 bounds the number of marks on degree-six vertices
+in \(L\cup R\) by \(7-p\) and shows \(p\le7\).
+
+Here is the remaining incidence test, to make explicit the role of
+the local case analysis.  Write \(b_i\) for the number of members
+of \(B\) with \(i\) parents.  A pair of parents is called active
+if deleting the pair creates a low edge.  P40 excludes \(b_0,b_1>0\)
+individually and then excludes all \(b_i>0\) with \(i\ge3\).
+It uses the following counting device.  For a selection of children
+as in P40, a vertex of \(R\) seeing \(d\) unmarked selected
+children has \(d-1\) excess incidences when \(d\ge2\).
+Each pair of those children has a common neighbour adjacent to
+that vertex, by low-edge triangulation after deletion.  Distributing
+\(2/d\) per pair accounts for exactly \(d-1\) incidences.
+A marked receiver with \(a'\) relevant children absorbs at most
+\((7-a')(a'-1)_+\le9\), where \(x_+=\max(x,0)\).
+The admissible selections, the other receiver bounds and the
+exclusion of vertices with at least three parents are proved in
+P39--P40, equations (13)--(14).
+
+With only two-parent vertices left, \(b_2=p-2\) and \(l=3p+4\).
+Take the children \(F\) of any set of parents avoiding both
+endpoints together of every active pair belonging to a member of
+\(B\).  Equation (14) of P40 gives
+\[
+ 5|F|\le r+9(7-p)+8b_2-b_2^0,
+\]
+where \(b_2^0\) counts the members with inactive parent pair.
+If no pair is active, take all children to obtain
+\(17p-29\le r\le42-5p\), impossible.
+Otherwise P40 gives \(r\le29-3p\).
+For \(5\le p\le7\), two of the \(p-2\) parent pairs meet.
+Exclude the shared parent and at most one parent from each
+remaining pair.  This loses at most \(3+4(p-4)\) children,
+so \(5(17-p)\le76-4p\), impossible.
+For \(p=4\), \(r\le17,\ l=16\).  One active pair would give
+\(60\le17+27+15\), and two meeting pairs give
+\(65\le17+27+16\).  For disjoint active pairs the last argument
+of P40 forces four marks outside \(R\) and the set of children
+missing \(B\).  At least six children miss \(B\), so equation
+(13) of P39 gives \(r\ge30-7=23\), again impossible.
+Deleting the three rows with \(D_*=2\) proves the proposition.
+\end{proof}
+
+\section{A finite induction from the triangle}\label{sec:final}
+
+We now prove that none of the three ranges in
+Proposition~\ref{prop:reduce} can occur.  The computation in this
+section is \file{pruebas/profile97.cpp}.  Its central simplification
+is that the two odd-order rows have identical initial data after
+normalization.
+
+\subsection{What a state records}
+
+Let \(C\) be a set of marked vertices and write the rest of the
+graph as \(L_0+L_1\).  Both \(L_z\) are 3-degenerate.  We know
+the graph on \(C\), and, for \(v\in C\), the two numbers
+\[
+ d_z(v)=|N(v)\cap L_z|,\qquad
+ d_0(v)+d_1(v)+d_C(v)=8 .
+\]
+No individual adjacencies inside or between the two remaining
+sets need be specified.  Define
+\begin{equation}\label{eq:normalize}
+ E(Y)=e(Y)-3|Y|+6+h-\eps,\qquad
+ a_z=m-|L_z|,\qquad f_z=-E(L_z).
+\end{equation}
+The two scalars \(f_z\) in a state are separate from the function
+\(f(t)\) of Lemma~\ref{lem:profile}.  For every \(S\subseteq C\)
+the state determines
+\begin{equation}\label{eq:query}
+ E(L_z+S)=-f_z+e(S)+\sum_{v\in S}\bigl(d_z(v)-3\bigr).
+\end{equation}
+
+Initially \(C=K,\ L_0=X,\ L_1=H-K\) from
+Proposition~\ref{prop:triangle}.  The three marked vertices
+form a triangle and each has \(d_0=d_1=3\).  Since \(k=0\),
+\(|X|=m-1\) and \(|H-K|=m-2+\eps\).
+The ordinary deficits \(3|L_z|-6-e(L_z)\) are \(h,s\), respectively.
+For \(X\) this follows from its cut value.  Removing \(K\) from
+\(H\) removes exactly twelve edges, giving the other deficit.
+Using \(s=1-\eps+h\), we have the two initial states
+\begin{equation}\label{eq:root}
+ (a_0,a_1)=(1,2-\eps),\qquad (f_0,f_1)=(\eps,1).
+\end{equation}
+The value of \(h\) has disappeared.  In particular the odd-order
+root has \(f_0=f_1=1\) even when \(h=0\).
+
+\subsection{Necessary bounds for all marked subsets}
+
+For integer \(t\) put
+\[
+ B(t)=\max(0,2t-\eps)-\eps\,\ind{-2\le t\le2+\eps},
+ \qquad b(l)=\max(0,2(l-14+\eps)-\eps).
+\]
+For each queried set \(Y\) with both \(Y,\comp Y\) of order at
+least three, we have
+\begin{equation}\label{eq:bound}
+ E(Y)\le B(|Y|-m).
+\end{equation}
+For \(|Y|\le m\), the ordinary deficit is nonnegative, and is
+at least \(h\) at orders \(m-2,m-1,m\) by
+\eqref{eq:shortplateau}.  Since \(h\le\eps\), these assertions
+give the two required bounds.  Complementation adds \(2t-\eps\)
+to \(E(\comp Y)\) when \(|Y|=m+t\), giving the other half.
+For \(S\subseteq C\) of size \(l\ge3\) we also have
+\begin{equation}\label{eq:small}
+ e(S)\le3l-6+b(l)
+\end{equation}
+by Lemma~\ref{lem:profile} and \(m\ge14-\eps\).
+Every query in the search has the required order, as checked below.
+Finally, a core in the marked graph of order at most \(11-\eps\)
+contradicts \eqref{eq:mass}.  The program only needs to test the
+set left by peeling all marked vertices of current degree below
+four, if that set is nonempty and this small.
+
+\subsection{When a new vertex must be exposed}
+
+Fix \(S\subseteq C,\ Y=L_z+S\), and \(r=m-|Y|\).
+Each of the following three conditions suffices for \(Y\) to be
+3-degenerate:
+\begin{align}
+ &r\ge1-\eps \quad\text{and}\quad E(Y)\ge-\eps,
+ \label{eq:force1}\\
+ &r\ge-\eps \quad\text{and}\quad E(\comp Y)>-\eps,
+ \label{eq:force2}\\
+ &E(\comp Y)>0. \label{eq:force3}
+\end{align}
+In \eqref{eq:force1}, \(|\comp Y|>|Y|\) and \(|\comp Y|\ge m\).
+A core in \(Y\) would make its complement 3-degenerate, which
+by \eqref{eq:propagate} contradicts
+\(p(Y)\le|Y|+6+h\).  Under \eqref{eq:force2}, the complement
+has order at least \(m\) and cut value less than
+\(|\comp Y|+6+h\).  It contains a core.  Under
+\eqref{eq:force3}, it has more than \(3|\comp Y|-6\) edges,
+giving the same conclusion.
+
+In any of these cases delete from \(S\) any vertex of degree at
+most three in the current union with \(L_z\), keeping \(L_z\)
+fixed.  Call the set of marked vertices left at termination \(W\).
+If \(W\ne\varnothing\), the induced graph on \(L_z+W\)
+is still 3-degenerate.  Every marked vertex in it has degree at
+least four.  Therefore some \(x\in L_z\) satisfies
+\begin{equation}\label{eq:need}
+ d_{L_z}(x)+|N(x)\cap W|\le3 .
+\end{equation}
+We call this a demand on side \(z\).  For each side there is
+always the demand with \(W=\varnothing\), by 3-degeneracy of \(L_z\).
+
+There is a second kind of demand.  Partition \(C=S+T\) with both
+parts nonempty.  Suppose every marked vertex has at least four
+neighbours in its own part of \(L_0+S,\ L_1+T\).
+Either \eqref{eq:need} holds on side zero with \(W=S\), or it
+holds on side one with \(W=T\).  Otherwise the two parts would
+be disjoint cores.  The list for this demand is the \emph{union}
+of both lists of witnesses.  When one of the marked unions
+already has positive \(E\), the forced-side test above suffices
+and this extra demand can be omitted.  Different demands may be
+satisfied on different sides.
+
+\subsection{Listing all witnesses}
+
+For a witness \(x\) on side \(z\) record a triple
+\((z,d,Q)\), where \(d=d_{L_z}(x)\), \(Q=N(x)\cap C\), and put
+\(u=8-d-|Q|\).  These are the numbers of neighbours in the
+same remainder, the marked adjacency set, and the number of
+neighbours in the opposite remainder.  Every realizable option
+satisfies
+\begin{equation}\label{eq:option}
+ 3-f_z\le d\le3,\qquad 0\le u\le3+f_{1-z},
+ \qquad d_z(v)>0\quad(v\in Q).
+\end{equation}
+Indeed, apply \eqref{eq:bound} separately to \(L_z-x\) and to
+\(L_{1-z}+x\).  Both have order at most \(m\), where \(B\le0\).
+In addition the demand imposes \(d+|Q\cap W|\le3\).
+The child is obtained by marking \(x\), attaching it to exactly
+\(Q\) in the marked graph and setting
+\begin{equation}\label{eq:update}
+ a'_z=a_z+1,\quad f'_z=f_z+d-3,\quad
+ d'_z(x)=d,\quad d'_{1-z}(x)=u.
+\end{equation}
+Reduce \(d_z(v)\) by one on \(Q\) and leave all other old data
+unchanged.  Equations~\eqref{eq:option}--\eqref{eq:update}
+preserve \(f_z\in\{0,1\}\) by induction from \eqref{eq:root}.
+Thus \(u\le4\), \(d\le3\) and \(Q\ne\varnothing\).
+Enumerating all nonempty subsets of the marked vertices with
+positive remaining contact count on side \(z\) is exhaustive.
+
+The following look-ahead test is useful for performing this
+enumeration.  For \(S\subseteq C,\ l=|S|\), write
+\(E_z(S)=E(L_z+S)\) and \(j=|Q\cap S|\).  The required inequalities
+are
+\begin{align}
+ e(S)+j&\le3l-3+b(l+1) &&(l\ge2),\label{eq:look1}\\
+ E_{1-z}(S)+u+j-3&\le B(l+1-a_{1-z}),\label{eq:look2}\\
+ E_z(S)+3-d-j&\le B(l-1-a_z).\label{eq:look3}
+\end{align}
+These are just \eqref{eq:small} for \(S+x\), and \eqref{eq:bound}
+for \(L_{1-z}+S+x\) and \((L_z-x)+S\).  They include every new
+query in the child that was not already a query in the parent.
+
+For efficiency the program takes minima over supersets of the
+upper bounds on \(j\) in \eqref{eq:look1} and on \(u+j\) in
+\eqref{eq:look2}.  For the lower bound on \(d+j\) in
+\eqref{eq:look3} it takes maxima over subsets.  For each
+\(W\subseteq Q\) it tests \(|W|\) against the first two tables
+at \(W\) and uses the third at \(W\cup(C-Q)\), with \(u,d\)
+included as appropriate.  To see the equivalence, fix \(S\).
+The choice \(W=Q\cap S\) tests its exact intersection count.
+Every other upper test using \(S\) has \(W\subseteq Q\cap S\).
+Every other lower test using \(S\) has \(Q\cap S\subseteq W\).
+Consequently the compressed tests cannot discard a valid option.
+
+\subsection{An induction certificate by exhaustive branching}
+
+\begin{lemma}\label{lem:branch}
+If a state is realized in a counterexample, it passes the necessary
+tests above and, for every demand generated there, at least one of
+its listed children is realizable up to a relabelling of marked
+vertices.
+\end{lemma}
+\begin{proof}
+In a realization, the demand supplies an actual vertex in one
+of the permitted remainders.  Its incidences satisfy
+\eqref{eq:option} and the three look-ahead inequalities.  The
+same graph with that vertex marked realizes the child by
+\eqref{eq:update}.
+
+The implementation identifies two marked vertices when they have
+equal contact counts into both remainders and identical adjacency
+outside the pair in \(C\).  Each such transposition preserves all
+recorded data.  The permutations within the resulting classes
+are generated by these transpositions.  Among options for the
+chosen demand with fixed \(z,d\) and fixed counts in each class,
+it is enough to retain one.  The children are isomorphic as
+states, since no initial triangle label is distinguished in any
+subsequent test.  This argument uses no automorphism of the
+unexposed graph.
+\end{proof}
+
+Here is the decision procedure in pseudocode.  A return value of
+\emph{incomplete} prevents certification of the root.
+\begin{quote}\small
+\begin{tabbing}
+xx\=xx\=xx\=xx\=\kill
+\textsc{Exclude}(\(C,L_0,L_1\) data)\\
+\>If a resource or remainder limit is exceeded, return \emph{incomplete}.\\
+\>If a necessary numerical or core test fails, return \emph{excluded}.\\
+\>Compute the demands for both sides and all marked subsets.\\
+\>For each demand, list the options satisfying its degree and subset tests.\\
+\>If any list is empty, return \emph{excluded}.\\
+\>If there are already 15 marked vertices, return \emph{incomplete}.\\
+\>Choose one demand and group its options by the allowed permutations.\\
+\>For each representative, construct the child by \eqref{eq:update}.\\
+\>\>If \textsc{Exclude}(child) is \emph{incomplete}, return \emph{incomplete}.\\
+\>Return \emph{excluded}.
+\end{tabbing}
+\end{quote}
+The program chooses a short list and penalizes choices that would
+shrink an already small remainder.  Only the order and shape of
+the search depend on this rule.  Recursion increases \(|C|\)
+by one.  By Lemma~\ref{lem:branch}, induction from the leaves
+proves that a state returned as excluded has no realization.
+
+\begin{proposition}[Finite verification H97]\label{prop:final}
+Neither root in \eqref{eq:root} is realizable.
+\end{proposition}
+\begin{proof}
+The two runs use arguments \(\eps,2\), where the second argument
+specifies the width of the known interval in
+\eqref{eq:shortplateau}.  The code variable \file{H} is set to
+\(\eps\), not to the unknown \(h\) of an odd-order graph.
+The limits are \(3\,000\,000\) visited nodes per root and
+\(a_z\le10-\eps\).  Since \(m\ge14-\eps\), the latter guarantees
+at least four vertices in each remainder before a trial, and at
+least three afterwards.  The actual counts from the two runs are
+as follows.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\(\eps\)&Visited&With children&Refuted leaves&At \(|C|=14\)\\ \hline
+0&\(2\,764\,530\)&\(403\,871\)&\(2\,360\,659\)&882\\
+1&\(894\,521\)&\(165\,371\)&\(729\,150\)&26
+\end{tabular}
+\end{center}
+Every node with fourteen marked vertices is a refuted leaf.
+There are no nodes of size fifteen.  Neither run signals a
+limit violation.  Both return \file{tree exhausted}.  The
+depth-by-depth counts are in \file{datos/profile97_0.txt} and
+\file{datos/profile97_1.txt}.  The induction just proved gives
+the assertion for both parities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:small} excludes \(16\le n\le26\).
+Every larger counterexample satisfies
+Proposition~\ref{prop:reduce}.  Its frame and triangle from
+Proposition~\ref{prop:triangle} realize the root
+\eqref{eq:root} for its parity.  Proposition~\ref{prop:final}
+excludes that root.  Hence two disjoint cores exist, and the
+extension in Section~1 gives the required partition.
+\end{proof}
+
+\section{Verification and provenance}
+
+The mathematical reductions and the finite checks have different
+verification requirements.  The supplementary proof specifies the
+incidence bounds used before P40.  The small-order checks require
+the row generators and the regional logs.  The last two finite
+checks can be run directly in a working copy of the supplied
+source tree with a C++20 compiler.
+\begin{quote}\small
+\begin{verbatim}
+g++ -std=c++20 -O3 pruebas/profile97.cpp -o profile97
+./profile97 0 2
+./profile97 1 2
+\end{verbatim}
+\end{quote}
+The SHA-256 digest of the H97 source reviewed in
+\file{AUDIT61.md} is
+\begin{center}\small
+\file{2ef0479a560225c19fc7bf7273ab090e0e1b9cb2a4cee7e3ea06675b45d840fb}.
+\end{center}
+The commands for reproducing the remaining calculations, their
+inputs and the required coverage checks are given in
+\file{REPRODUCIBILITY/README.md} and the English supplement.  The counts in the
+tables are useful for detecting discrepancies between runs.
+The justification for excluding a class is the coverage argument
+together with completion of the prescribed computation.
+
+\subsection{Formal proof in Lean 4}\label{sec:lean}
+
+The accompanying project proves the internal partition assertion of
+Theorem~\ref{thm:main} in Lean~4.19.0.  Its two final declarations are
+\begin{quote}\small
+\begin{verbatim}
+BL.banLinial     : BL.Target
+BL.viaCheckpoint : BL.Target
+\end{verbatim}
+\end{quote}
+The proposition quantifies over all finite vertex types.  A symmetric
+zero-diagonal matrix with entries in \(\{0,1\}\) represents adjacency.
+The only further hypotheses are degree eight at every vertex and order
+at least sixteen.  The two classes are a nonempty core and its complement,
+also a nonempty core.  The equivalence with disjoint cores is proved in
+\file{BL.Graph.equivalence}.  For a statement in terms of an arbitrary
+symmetric irreflexive relation and cardinalities of neighbour sets, see
+\file{BL.internal_of_relation} in \file{LEAN/BLStatement.lean}.
+
+\paragraph{The two proof terms.}
+The formal proof treats \(n=16\) and \(n\ge106\) separately.
+For \(17\le n\le105\), write \(n=2m+\eps\).  If \(S\) is a smallest
+core side among optimal cuts, the incidence bounds give
+\(\lvert V\setminus S\rvert=m+k\) with \(k\in\{0,1\}\).
+The parity, the shift \(k\) and bounds on the middle deficit give seven
+profiles.  Each profile specifies a marked triangle and inequalities
+satisfied by any graph realizing it.  The shorter proof,
+\file{BL.banLinial}, applies the seven exclusions directly.
+
+The second proof, \file{BL.viaCheckpoint}, uses an intermediate
+disjunction.  Two normal profiles cover orders 17 through 26 and
+exclude the 28 residual five-vertex tables by checked projections to
+the triangle.  The other five exclude the exceptional parameter ranges.
+Both proofs share the same seven certificates.  Their common
+dependencies are listed in \file{LEAN/OBLIGATIONS.md}.  This division
+into profiles differs from the 96 small-order jobs and two H97 searches
+used in the argument above.
+
+\paragraph{Verification and trust.}
+The Lean theorem \file{BL.Mask.accept_sound} proves that acceptance of
+a certificate excludes every realization of its root in the specified
+range.  It covers the admissible vertex choices, pruning inequalities,
+and explicit projections to previously refuted states.  Acceptance
+requires all child checks and exact consumption of the input.
+The seven evaluations of this checker use \file{native_decide}.
+Consequently \file{Lean.ofReduceBool} appears in the axiom report for
+each final proof, alongside \file{propext}, \file{Classical.choice}
+and \file{Quot.sound}.  The body of \file{Lean.reduceBool} also refers
+to the marker \file{Lean.trustCompiler}.  The computations rely on
+the correctness of the Lean compiler, interpreter and runtime.
+A separate C++ implementation checked the seven streams.  Its output
+is not a premise of either proof.  The version locks are in \file{LEAN/lean-toolchain}
+and \file{LEAN/lake-manifest.json}.  Build instructions and the
+axiom report are in \file{LEAN/README.md} and \file{LEAN/axioms.log}.
+
+\subsection{Provenance and disclosure}
+
+The internal audit A60 concerns the longer mathematical argument through
+P90.  The correction to P11 specifies the prefix at a strict crossing
+when a threshold is constant.  It preserves the estimates used later.
+The internal audit A61 covers the shorter conclusion using H97.
+The corresponding records are \file{AUDIT60.md} and \file{AUDIT61.md}.
+
+AI assistants contributed to the mathematical arguments, programming,
+Lean formalization, internal audits and writing.  The accompanying
+disclosure describes their roles.  The manuscript is intended for
+independent scrutiny.  No external peer review or endorsement is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+A.~Ban and N.~Linial,
+\emph{Internal partitions of regular graphs},
+Journal of Graph Theory \textbf{83} (2016), 5--18.
+\href{https://doi.org/10.1002/jgt.21909}{doi:10.1002/jgt.21909}.
+\href{https://arxiv.org/pdf/1307.5246\#page=13}{Preprint, Conjecture~4, p.~13}.
+
+\bibitem{F}
+A.~Ferudun,
+\emph{A three-round peeling bound for internal partitions of
+5- and 8-regular graphs}, Zenodo, version 1.0 (2026).
+\href{https://doi.org/10.5281/zenodo.23634287}{doi:10.5281/zenodo.23634287}.
+
+\bibitem{LZ}
+S.~Lin and Q.~Zeng,
+\emph{Internal partitions of 5-regular and 8-regular graphs},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.19014}{arXiv:2610.19014}.
+
+\bibitem{SYIMS}
+D.~Shapko, E.~Yurov, D.~Iarochkin, A.~Mamleev and A.~Solganik,
+\emph{Regular graphs without internal partitions or external bisections},
+preprint (2026).
+\href{https://arxiv.org/abs/2612.27709}{arXiv:2612.27709}.
+\end{thebibliography}
+\end{document}

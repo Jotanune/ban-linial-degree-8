@@ -1,0 +1,97 @@
+{
+  "title": "Internal Partitions of 8-Regular Graphs",
+  "author": "Javier Núñez Gallego-Albertos",
+  "authors": [
+    {
+      "name": "Javier Núñez Gallego-Albertos",
+      "given_names": "Javier",
+      "family_names": "Núñez Gallego-Albertos",
+      "orcid": "0009-0001-1465-8730"
+    }
+  ],
+  "language": "en",
+  "distribution": "Public preprint and reproducibility copy (version 1.0)",
+  "publication_status": "Preprint; external human review pending",
+  "external_human_review": false,
+  "statement": "Every finite simple 8-regular graph with at least 16 vertices admits a partition into two nonempty classes such that every vertex has at least four neighbours in its own class.",
+  "documents": [
+    {
+      "file": "PAPER/main.pdf",
+      "pages": 16,
+      "role": "article"
+    },
+    {
+      "file": "PAPER/supplement.pdf",
+      "pages": 41,
+      "role": "mathematical supplement"
+    },
+    {
+      "file": "PAPER/summary.pdf",
+      "pages": 2,
+      "role": "referee guide"
+    }
+  ],
+  "mathematical_record": {
+    "canonical": "A60",
+    "shortened": "A61",
+    "amendment": "FINAL_PROOF/P11_CORRECTION.md",
+    "p10_jobs": 96,
+    "h97_roots": 2
+  },
+  "formalization": {
+    "proof_assistant": "Lean 4.19.0",
+    "toolchain": "LEAN/lean-toolchain",
+    "lake_version": "5.0.0",
+    "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "lake_manifest": "LEAN/lake-manifest.json",
+    "target": "BL.Target",
+    "proofs": [
+      "BL.banLinial",
+      "BL.viaCheckpoint"
+    ],
+    "relation_statement": "BL.internal_of_relation",
+    "shared_certificates": [
+      "LEAN/Certificates/p0.bl",
+      "LEAN/Certificates/p1.bl",
+      "LEAN/Certificates/p2.bl",
+      "LEAN/Certificates/p3.bl",
+      "LEAN/Certificates/p4.bl",
+      "LEAN/Certificates/p5.bl",
+      "LEAN/Certificates/p6.bl"
+    ],
+    "evaluation": "native_decide",
+    "direct_axioms": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "compiler_marker": "Lean.trustCompiler",
+    "axiom_report": "LEAN/axioms.log",
+    "instructions": "LEAN/README.md"
+  },
+  "status": {
+    "MATHEMATICAL_GOAL_MET": true,
+    "COMPUTATIONAL_CERTIFICATES_REPRODUCED": true,
+    "LEAN_FORMALIZATION_COMPLETE": true,
+    "PAPER_READY": true,
+    "EXTERNAL_REVIEW_COMPLETED": false
+  },
+  "ai_disclosure": "AI_DISCLOSURE.md",
+  "reviewer_instructions": "REVIEWER_GUIDE.md",
+  "integrity_manifest": "SHA256SUMS",
+  "public_archive": {
+    "original_private_candidate_sha256": "9465b8791e366bda50245a98e03337bb4cbec53098e433e69c5c68756d0a9089",
+    "public_candidate_sha256": "554e1e89f216da9dd54ee2f31019af7cb10f302c0ced698dbc85f6b46ea1e4ed",
+    "entry_count": 834,
+    "omitted_categories": [
+      "third-party downloads",
+      "internal orchestration files",
+      "nested private archive",
+      "prebuilt executables",
+      "optional historical HTML/workflow state"
+    ]
+  },
+  "version": "1.0",
+  "repository": "https://github.com/Jotanune/ban-linial-degree-8"
+}

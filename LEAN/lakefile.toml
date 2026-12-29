@@ -1,0 +1,174 @@
+name = "BanLinial"
+version = "1.0.0"
+defaultTargets = ["Probe","Jump","P10BridgeInspect","BLStatement","BLCheckpoint","MaskSample"]
+[[lean_lib]]
+name = "BLCheckpoint"
+[[lean_lib]]
+name = "BLStatement"
+[[lean_lib]]
+name = "BLCert0"
+[[lean_lib]]
+name = "BLCert1"
+[[lean_lib]]
+name = "BLFinal"
+[[lean_lib]]
+name = "BLSeparate"
+[[lean_lib]]
+name = "BLCert4"
+[[lean_lib]]
+name = "BLPrice"
+[[lean_lib]]
+name = "BLCert5"
+[[lean_lib]]
+name = "BLCert6"
+[[lean_lib]]
+name = "BLBounds"
+[[lean_lib]]
+name = "BLScreen"
+[[lean_lib]]
+name = "BLDemand"
+[[lean_lib]]
+name = "BLStep"
+[[lean_lib]]
+name = "BLRows"
+[[lean_lib]]
+name = "BLCover"
+[[lean_lib]]
+name = "P10Projection"
+[[lean_lib]]
+name = "BLStream"
+[[lean_lib]]
+name = "BLCert3"
+[[lean_lib]]
+name = "BLCert2"
+[[lean_lib]]
+name = "BLResults"
+[[lean_lib]]
+name = "MaskSample"
+[[lean_lib]]
+name = "BLMachine"
+precompileModules = true
+[[lean_lib]]
+name = "P10Bridge"
+[[lean_lib]]
+name = "P10BridgeRows"
+[[lean_lib]]
+name = "P10BridgeStep"
+[[lean_lib]]
+name = "P10BridgeScreen"
+[[lean_lib]]
+name = "P10BridgeInspect"
+[[lean_lib]]
+name = "BLMask"
+[[lean_lib]]
+name = "BLBits"
+[[lean_lib]]
+name = "BLRoots"
+[[lean_lib]]
+name = "TwoFree"
+[[lean_lib]]
+name = "Incidence"
+[[lean_lib]]
+name = "P10Jump"
+[[lean_lib]]
+name = "Parameters"
+[[lean_lib]]
+name = "Saturated"
+[[lean_lib]]
+name = "Intervals"
+[[lean_lib]]
+name = "NextRows"
+[[lean_lib]]
+name = "Weighted"
+[[lean_lib]]
+name = "Excess"
+[[lean_lib]]
+name = "Forest"
+[[lean_lib]]
+name = "Adjust"
+[[lean_lib]]
+name = "Width"
+[[lean_lib]]
+name = "Split"
+[[lean_lib]]
+name = "Mirror"
+[[lean_lib]]
+name = "Frontier"
+[[lean_lib]]
+name = "Grid"
+[[lean_lib]]
+name = "Transport16"
+[[lean_lib]]
+name = "Eleven"
+[[lean_lib]]
+name = "ElevenProof"
+[[lean_lib]]
+name = "Sixteen"
+[[lean_lib]]
+name = "SmallCheck"
+[[lean_lib]]
+name = "FrameMatrix"
+[[lean_lib]]
+name = "OrderRows"
+[[lean_lib]]
+name = "Cross"
+[[lean_lib]]
+name = "Cycles"
+[[lean_lib]]
+name = "Prefix"
+[[lean_lib]]
+name = "Extension"
+[[lean_lib]]
+name = "Peel"
+[[lean_lib]]
+name = "Adjacent"
+[[lean_lib]]
+name = "Propagation"
+[[lean_lib]]
+name = "Jump"
+[[lean_lib]]
+name = "Pruning"
+[[lean_lib]]
+name = "Flat"
+[[lean_lib]]
+name = "Population"
+[[lean_lib]]
+name = "Layer"
+[[lean_lib]]
+name = "Active"
+[[lean_lib]]
+name = "Profiles"
+[[lean_lib]]
+name = "Small"
+[[lean_lib]]
+name = "Probe"
+[[lean_lib]]
+name = "Symmetry"
+[[lean_lib]]
+name = "Relabel"
+[[lean_lib]]
+name = "Checker"
+[[lean_lib]]
+name = "Screen"
+[[lean_lib]]
+name = "Root"
+[[lean_lib]]
+name = "Transfer"
+[[lean_lib]]
+name = "Bridge"
+[[lean_lib]]
+name = "Demands"
+[[lean_lib]]
+name = "Triangle"
+[[lean_lib]]
+name = "Extremal"
+[[lean_lib]]
+name = "Profile"
+[[lean_lib]]
+name = "Reflection"
+[[lean_lib]]
+name = "BanLinial"
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"

@@ -1,0 +1,49 @@
+MATCH 256 byte populations, seven stream paths, seven limit and root tuples
+REJECT empty consumed=0 end of stream
+REJECT partial-integer consumed=1 end of stream
+REJECT out-of-alphabet consumed=1 invalid digit
+REJECT overlong consumed=7 integer exceeds seven digits
+REJECT unused-opcode consumed=1 unknown hint
+REJECT premature-reference consumed=2 unknown table entry
+REJECT false-cap consumed=2 cap
+REJECT false-price consumed=2 price
+REJECT false-join consumed=3 join core
+REJECT invalid-split consumed=2 split index
+REJECT early-leaf consumed=2 unresolved interval
+REJECT false-upper-cut consumed=2 unjustified upper cut
+REJECT exhausted-interval consumed=5 interval depth
+REJECT p3-under-p4 consumed=3 unjustified lower cut
+REJECT p3-wrong-flip consumed=571 projected side totals
+REJECT p3-duplicate consumed=565 repeated source index
+REJECT p3-broken-edges consumed=571 projected adjacency
+REJECT p3-broken-contacts consumed=3646 projected contacts
+REJECT p3-truncated consumed=4904294 end of stream
+REJECT p3-extended consumed=4904295 trailing bytes
+p0 limits=(9,0,0) root=(0,0) file=Certificates/p0.bl
+ACCEPT bytes=48081965 integers=22813972 visits=497023 depth=14 saved=61085 references=118174 flipped=1896 removed=66015
+hints[0..12]= 577 1 31 107923 6198 3279 47957 72066 99852 0 0 0 40965
+lanes=839147 skipped=805389 intervals=23022870 maskDepth=14 blocked=3045037 rows=497022 splits=8039547 lowerCuts=1429389 lowerTies=3870649 strong=0 upperCuts=3907246 upperTies=2233980
+p1 limits=(8,0,0) root=(1,0) file=Certificates/p1.bl
+ACCEPT bytes=12238111 integers=6269526 visits=282037 depth=12 saved=21256 references=51195 flipped=6741 removed=36938
+hints[0..12]= 21 3 0 143427 1042 1866 37937 30957 8192 0 0 0 7397
+lanes=284812 skipped=127108 intervals=5589883 maskDepth=14 blocked=655314 rows=282036 splits=1833491 lowerCuts=550870 lowerTies=1178753 strong=0 upperCuts=630083 upperTies=459336
+p2 limits=(18,2,0) root=(0,0) file=Certificates/p2.bl
+ACCEPT bytes=36149537 integers=16778447 visits=299896 depth=12 saved=38162 references=70706 flipped=1348 removed=35690
+hints[0..12]= 0 0 0 26984 21415 3552 13319 59272 104648 0 0 0 0
+lanes=1069056 skipped=158360 intervals=16237262 maskDepth=14 blocked=1084881 rows=299895 splits=4945394 lowerCuts=2237537 lowerTies=4028901 strong=0 upperCuts=2392137 upperTies=1248517
+p3 limits=(17,2,0) root=(1,0) file=Certificates/p3.bl
+ACCEPT bytes=4904295 integers=2353875 visits=66044 depth=12 saved=8384 references=18615 flipped=2995 removed=11004
+hints[0..12]= 0 0 0 9792 1572 3099 16945 13294 2727 0 0 0 0
+lanes=145041 skipped=16415 intervals=2020818 maskDepth=13 blocked=63623 rows=66043 splits=583131 lowerCuts=231862 lowerTies=546909 strong=0 upperCuts=366644 upperTies=162606
+p4 limits=(39,0,1) root=(0,1) file=Certificates/p4.bl
+ACCEPT bytes=75147527 integers=35768059 visits=1052609 depth=14 saved=127086 references=253644 flipped=0 removed=137553
+hints[0..12]= 0 0 0 89072 12615 5987 9975 153744 291892 0 214161 21519 0
+lanes=2109321 skipped=955099 intervals=31920727 maskDepth=15 blocked=2156710 rows=1052608 splits=10197330 lowerCuts=3139556 lowerTies=7753862 strong=9551443 upperCuts=5957777 upperTies=1662884
+p5 limits=(38,0,1) root=(1,1) file=Certificates/p5.bl
+ACCEPT bytes=33274263 integers=15480891 visits=343509 depth=12 saved=40282 references=78740 flipped=0 removed=43749
+hints[0..12]= 0 0 0 26273 8514 4898 6295 69304 117584 0 31469 432 0
+lanes=1017867 skipped=278849 intervals=14707586 maskDepth=14 blocked=1073717 rows=343508 splits=4522121 lowerCuts=2135233 lowerTies=3621882 strong=4904590 upperCuts=1987530 upperTies=1023595
+p6 limits=(18,-1,1) root=(1,1) file=Certificates/p6.bl
+ACCEPT bytes=18440878 integers=8994726 visits=281370 depth=12 saved=35764 references=72059 flipped=0 removed=41191
+hints[0..12]= 0 0 0 21656 4496 6190 8830 65560 76858 0 23467 2254 0
+lanes=525361 skipped=429807 intervals=7808834 maskDepth=14 blocked=428475 rows=281369 splits=2425095 lowerCuts=907814 lowerTies=1935982 strong=2499300 upperCuts=1332798 upperTies=497301

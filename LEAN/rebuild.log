@@ -1,0 +1,31 @@
+Verified 109 build inputs and reference files a147fe7a989d4e6a9b11e050596b4edc8a94a56f53b0b046daa2a54a86136911
+Copied verified inputs
+Verified 109 build inputs and reference files a147fe7a989d4e6a9b11e050596b4edc8a94a56f53b0b046daa2a54a86136911
+New source directory without local build products
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+sources 7507 44fb06d7480725e0b091e99a25c100744079e44c6053812a6ff9211f74752abd
+cache 2789 9052b2af39250fd5ee42437d86ae5f2488601b726c17dc788a252c84feaae2eb
+toolchain 4617 4580fef62edc050ff2cee7643ee25f88a03a26449b1778d381fba34493fb628e
+Running lake build
+Running lake env lean Check.lean
+axioms.log ea76b68b43e21d27b03c064cbd859ba3f04a39cc4c438e3008c3be6440e7deba
+Running lake env lean InspectDeps.lean
+dependencies.log eb064408c2dba4d21cd0d6f39b95e3f8f043b8cd8df1f7e84e48a4d39eb2ba47
+Running lake env lean AdversaryProbe.lean
+Replay/adversary.log 58cd6788d48692c3e6b0287a15494a0c93f72e2441391d344c4297000725b1ab
+BL.banLinial closure 9471 project 2094 project modules 62
+BL.internal_of_relation closure 11041 project 2095 project modules 63
+BL.viaCheckpoint closure 10361 project 2751 project modules 73
+BL.Mask.noParamGap closure 6796 project 964 project modules 46
+BL.internal17_26 closure 7734 project 1371 project modules 50
+BL.Uniform.noRemainingRows closure 7762 project 1412 project modules 54
+All transitive axioms including opaque bodies Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext
+Proof without native leaves Classical.choice, Quot.sound, propext
+Native proof sites BL.Mask.accepted0, BL.Mask.accepted1, BL.Mask.accepted2, BL.Mask.accepted3, BL.Mask.accepted4, BL.Mask.accepted5, BL.Mask.accepted6
+Checked the declaration graph and inspection report.
+Rebuilt BL.banLinial : BL.Target, BL.viaCheckpoint : BL.Target and BL.internal_of_relation.
+All three inspection reports are byte-identical.
+The seven native decisions use Lean.ofReduceBool and the Lean compiler.
+Build and inspection elapsed=391.50 maxrss-kib=3377300 status=0
+Verified 109 build inputs and reference files a147fe7a989d4e6a9b11e050596b4edc8a94a56f53b0b046daa2a54a86136911

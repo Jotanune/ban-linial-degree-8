@@ -1,0 +1,14 @@
+profile 3 emitted nodes 66044 rejected 9792 expanded 9670 leaves 27967 reused 18615 memo 8384 words 2353875 bytes 4904295 sec 3.92953
+swaps 2995 hits 7611 11004
+3 1
+4 4
+5 13
+6 95
+7 636
+8 3215
+9 11340
+10 24737
+11 18139
+12 5708
+13 2148
+14 8

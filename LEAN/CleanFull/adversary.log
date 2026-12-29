@@ -1,0 +1,51 @@
+axiom in Init.Core propext
+axiom in Init.Core Quot.sound
+axiom in Init.Prelude Classical.choice
+uses ofReduceBool BLCert0 BL.Mask.accepted0._proof_1
+axiom in Init.Core Lean.ofReduceBool
+runtime Init.Core Lean.ofReduceBool
+runtime Init.Core Lean.reduceBool
+axiom in Init.Core Lean.trustCompiler
+uses ofReduceBool BLCert1 BL.Mask.accepted1._proof_1
+uses ofReduceBool BLCert5 BL.Mask.accepted5._proof_1
+uses ofReduceBool BLCert4 BL.Mask.accepted4._proof_1
+uses ofReduceBool BLCert3 BL.Mask.accepted3._proof_1
+uses ofReduceBool BLCert2 BL.Mask.accepted2._proof_1
+uses ofReduceBool BLCert6 BL.Mask.accepted6._proof_1
+checked 9471, modules 347, ofReduceBool sites 7, cert modules [BLCert6, BLCert2, BLCert3, BLCert0, BLCert5, BLCert4, BLCert1]
+reachable string BL.Mask.stream0 matches 48081965 bytes
+reachable string BL.Mask.stream1 matches 12238111 bytes
+reachable string BL.Mask.stream2 matches 36149537 bytes
+reachable string BL.Mask.stream3 matches 4904295 bytes
+reachable string BL.Mask.stream4 matches 75147527 bytes
+reachable string BL.Mask.stream5 matches 33274263 bytes
+reachable string BL.Mask.stream6 matches 18440878 bytes
+theorem BL.banLinial.{u} : BL.Target :=
+BL.Mask.twoRemaining (fun {V} [DecidableEq V] [Fintype V] => BL.Mask.excluded0) fun {V} [DecidableEq V] [Fintype V] =>
+  BL.Mask.excluded1
+def BL.Target.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [inst_1 : DecidableEq V] (G : BL.Graph V),
+  G.regular8 → 16 ≤ Fintype.card V → G.internal
+structure BL.Graph.{u} (V : Type u) : Type u
+number of parameters: 1
+fields:
+  BL.Graph.adj : V → V → ℕ
+  BL.Graph.simple : ∀ (x y : V), self.adj x y ≤ 1
+  BL.Graph.sym : ∀ (x y : V), self.adj x y = self.adj y x
+  BL.Graph.loop : ∀ (x : V), self.adj x x = 0
+constructor:
+  BL.Graph.mk.{u} {V : Type u} (adj : V → V → ℕ) (simple : ∀ (x y : V), adj x y ≤ 1)
+    (sym : ∀ (x y : V), adj x y = adj y x) (loop : ∀ (x : V), adj x x = 0) : BL.Graph V
+def BL.Graph.regular8.{u} : {V : Type u} → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} G [Fintype V] => ∀ (x : V), G.deg Finset.univ x = 8
+def BL.Graph.deg.{u} : {V : Type u} → BL.Graph V → Finset V → V → ℕ :=
+fun {V} G S x => ∑ y ∈ S, G.adj x y
+def BL.Graph.internal.{u} : {V : Type u} → [inst : DecidableEq V] → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} [DecidableEq V] G [Fintype V] => ∃ A, G.core A ∧ G.core Aᶜ
+def BL.Graph.core.{u} : {V : Type u} → BL.Graph V → Finset V → Prop :=
+fun {V} G S => S.Nonempty ∧ ∀ x ∈ S, 4 ≤ G.deg S x
+'BL.Mask.toTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.accept_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.banLinial' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Lean.reduceBool' depends on axioms: [Lean.trustCompiler]
+'Lean.ofReduceBool' depends on axioms: [Lean.ofReduceBool]

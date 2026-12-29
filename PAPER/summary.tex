@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm,a4paper]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,
+ pdftitle={Internal Partitions of 8-Regular Graphs. Referee Guide},
+ pdfsubject={Two-page overview of the proof and Lean 4 verification},
+ pdfkeywords={regular graphs, internal partitions, Ban-Linial, Lean 4},
+ pdfauthor={Javier Núñez Gallego-Albertos}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{plain}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\LARGE\bfseries Internal Partitions of 8-Regular Graphs}\par
+{\large A guide for mathematical referees \hfill 1 of 2}\par
+{\normalsize Javier Núñez Gallego-Albertos}
+\hrule
+\medskip
+\textbf{Theorem.} Let \(G=(V,E)\) be a finite simple 8-regular graph with \(n=|V|\ge16\). There is a partition \(V=A\sqcup B\) with both parts nonempty and every vertex adjacent to at least four members of its own part. There is no constraint on the difference between the part sizes.
+
+\textbf{Context.} This is the \(d=8\) specialization of Conjecture 4 in Ban and Linial, \href{https://arxiv.org/pdf/1307.5246\#page=13}{\emph{Internal Partitions of Regular Graphs}}. Shapko et al.\ treat order 16 in Proposition 8.1 and ask about \(17\le n<500\,000\) in \href{https://arxiv.org/abs/2612.27709}{Problem 8.3}. The computer-assisted proof covers all these orders. The full statement has also been formalized in Lean~4. It makes no claim about the other degrees. The large-order bounds of Lin and Zeng and Ferudun are unnecessary for this argument.
+
+\textbf{First reduction.} Call a nonempty vertex set a core if its induced minimum degree is at least four. Anchor two disjoint cores on opposite sides and maximize the number of uncut edges. Moving an unanchored vertex with \(i<4\) neighbours on its side would add \(8-2i>0\) uncut edges. Thus two disjoint cores suffice. Assume henceforth that every two cores meet.
+
+For any core \(S\), the complement \(T\) is 3-degenerate. If \(|T|\ge3\), peeling gives \(e(T)\le3|T|-6\), so
+\[
+  4|S|\ \ge\ e(S,T)=8|T|-2e(T)\ \ge\ 2|T|+12.
+\]
+Thus \(3|S|\ge n+6\), also immediate if \(|T|<3\). A search solely for a smaller core cannot work universally. In \(K_{8,8}\) a core needs at least four vertices from either side.
+
+\textbf{Two extrema.} Maximize induced edges for each cardinality. The increment is at most three up to the middle. An increment of four would make every maximizer a core, forcing the next increment to be at least five by peeling the complement. Iterating conflicts with complement symmetry.
+
+Independently, minimize cut size over pairs of 4-degenerate sides. Choose a smallest core side among the minimizers. Its degree-four vertices are essential, since deleting one preserves the cut value and the degeneracy constraints. Adjacent tight vertices and a low vertex on the other side yield a triangle with three neighbours per vertex in each of two remaining sets. This triangle links the two extrema and ultimately supplies a bounded initial state.
+
+\textbf{How to read the package.} The article and English supplement give the shorter computer-assisted proof, with the corrected crossing in P11 and the two triangle searches of H97. The internal audit A60 concerns the longer argument through P90. A61 checks the shorter conclusion. The Lean proof uses the same extremal ideas and a different division into finite cases.
+\newpage
+{\LARGE\bfseries Where the computation enters}\par
+{\large Verification guide \hfill 2 of 2}
+\hrule
+\medskip
+\textbf{Small orders.} Section P10 of the supplement examines necessary local configurations of the optimal cut for \(16\le n\le26\). Two generators cover disjoint order intervals. The reference transcripts contain 54 jobs in 30 parameter classes and 42 jobs in 12 classes. Check that the residue classes partition each generation and that all jobs finish. The absence of a printed survivor alone cannot establish exhaustion.
+
+\textbf{Remaining orders.} Write \(n=2m+\epsilon\), \(\epsilon\in\{0,1\}\). Sections P11--P40 combine two elimination orders, restrictions on the degree-five layer and the profile deficit \(h=3m-6-\max_{|U|=m} e(U)\). The cases reaching the triangle computation satisfy
+\[
+\begin{array}{c|c|c|c}
+\epsilon&m\text{ at least}& h& n\text{ at most}\\ \hline
+0&14&0&82\\
+1&13&0,1&61-4h
+\end{array}
+\]
+Both odd values of \(h\) use the same normalized bound.
+
+\textbf{Finite induction.} Mark the triangle and retain the marked adjacency matrix and the number of neighbours of each marked vertex in each unmarked set. For \(Y\) consisting of one remainder and any subset of marks, write \(t=|Y|-m\). The profile bound is
+\[
+ e(Y)-3|Y|+6+h-\epsilon
+ \le \max(0,2t-\epsilon)-\epsilon\,\mathbf1_{[-2,2+\epsilon]}(t).
+\]
+If marked vertices cannot be peeled from either side of a cut, some remainder must supply a low-degree vertex. Branch on every feasible choice of its side, degree and marked neighbours. Only permutations preserving the current recorded data may identify choices. Every child has one additional mark. The reference trees have \(2\,764\,530\) and \(894\,521\) nodes. None reaches fifteen marks. An independent implementation computes the trial inequalities by a maximum over subsets with an additive intersection term.
+
+\textbf{Formal verification.} The Lean~4 declarations \texttt{BL.banLinial} and \texttt{BL.viaCheckpoint} both prove \texttt{BL.Target}. They share seven certificates for orders 17--105. The first uses the seven exclusions directly. The second uses two of them for orders 17--26 and for the 28 remaining tables, and the other five for exceptional parameters. Order 16 and orders from 106 onwards have separate proofs.
+
+\textbf{Trust.} Lean proves the soundness of the checker. The seven evaluations use \texttt{native\_decide} and hence \texttt{Lean.ofReduceBool}. This adds trust in the compiler, interpreter and runtime. A separate C++ evaluator checked the same inputs. See \texttt{LEAN/README.md}.
+
+\textbf{Review request.} Please examine the corrected crossing in P11, the reduction through P40 and the coverage of the finite induction. AI assistants contributed to the proof, code, formalization, internal checks and writing. No external review is claimed.
+\end{document}

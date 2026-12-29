@@ -1,0 +1,12 @@
+✔ [2/4] Built BLMachine
+✔ [3/4] Built BLMachine:c.o
+✔ [4/4] Built BLMachine:shared
+Build completed successfully.
+.lake/build/ir/BLMachine.c: OK
+.lake/build/lib/libBLMachine.so: OK
+/lib/x86_64-linux-gnu/libc.so.6: OK
+/lib/x86_64-linux-gnu/libdl.so.2: OK
+/lib/x86_64-linux-gnu/libm.so.6: OK
+/lib/x86_64-linux-gnu/libpthread.so.0: OK
+/lib/x86_64-linux-gnu/librt.so.1: OK
+/lib64/ld-linux-x86-64.so.2: OK

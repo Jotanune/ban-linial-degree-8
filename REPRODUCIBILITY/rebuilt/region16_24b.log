@@ -1,0 +1,62 @@
+source 91ef853205ffad6c03dc7e3c7f16bc2a6558296979fa8fe9eb50877a270fd031
+checking 16 9 1 1
+exhausted 16 9 1 46 33
+checking 17 10 0 4
+exhausted 17 10 0 222 8305
+checking 17 10 1 1
+exhausted 17 10 1 227 219
+checking 17 10 2 1
+exhausted 17 10 2 0 0
+checking 18 10 1 1
+exhausted 18 10 1 227 219
+checking 18 10 2 1
+exhausted 18 10 2 0 0
+checking 19 10 2 1
+exhausted 19 10 2 0 0
+checking 19 11 0 4
+exhausted 19 11 0 3562 294050
+checking 19 11 1 1
+exhausted 19 11 1 1953 8057
+checking 19 11 2 1
+exhausted 19 11 2 0 0
+checking 20 11 1 1
+exhausted 20 11 1 1953 7562
+checking 20 11 2 1
+exhausted 20 11 2 0 0
+checking 21 11 2 1
+exhausted 21 11 2 0 0
+checking 21 12 0 4
+exhausted 21 12 0 42902 5572333
+checking 21 12 1 1
+exhausted 21 12 1 44509 2273292
+checking 21 12 2 1
+exhausted 21 12 2 6181 1
+checking 21 12 3 1
+exhausted 21 12 3 0 0
+checking 22 12 1 1
+exhausted 22 12 1 39943 1764298
+checking 22 12 2 1
+exhausted 22 12 2 6181 1
+checking 22 12 3 1
+exhausted 22 12 3 0 0
+checking 23 12 2 1
+exhausted 23 12 2 6181 1
+checking 23 12 3 1
+exhausted 23 12 3 0 0
+checking 23 13 0 4
+exhausted 23 13 0 506081 74828307
+checking 23 13 1 4
+exhausted 23 13 1 1431949 225404206
+checking 23 13 2 4
+exhausted 23 13 2 180696 1047224
+checking 23 13 3 1
+exhausted 23 13 3 0 0
+checking 24 12 3 1
+exhausted 24 12 3 0 0
+checking 24 13 1 4
+exhausted 24 13 1 742100 114999192
+checking 24 13 2 4
+exhausted 24 13 2 180696 1047224
+checking 24 13 3 1
+exhausted 24 13 3 0 0
+COMPLETE 16 24 91ef853205ffad6c03dc7e3c7f16bc2a6558296979fa8fe9eb50877a270fd031

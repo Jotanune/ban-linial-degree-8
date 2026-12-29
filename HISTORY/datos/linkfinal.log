@@ -1,0 +1,7 @@
+pre 575
+count 11571 334 maxsize 13 maxedges 20
+ceiling 63 4 Counter({1: 4}) sample [(147, (206,)), (147, (214,)), (221, (465,))]
+count 11707 416 maxsize 13 maxedges 20
+ceiling 59 4 Counter({1: 4}) sample [(147, (206,)), (147, (214,)), (221, (465,))]
+count 11729 436 maxsize 13 maxedges 20
+ceiling 55 4 Counter({1: 4}) sample [(147, (206,)), (147, (214,)), (221, (465,))]

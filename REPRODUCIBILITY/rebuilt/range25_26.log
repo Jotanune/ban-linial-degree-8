@@ -1,0 +1,26 @@
+source 1dcd9b941fe7498696681dd11db939e61e2991f13cc98efdb549f3d58bf9cd16
+checking 25 13 2 4
+exhausted 25 13 2 164685 1413
+checking 25 13 3 1
+exhausted 25 13 3 0 0
+checking 25 14 0 4
+exhausted 25 14 0 7634635 201289677
+checking 25 14 1 4
+exhausted 25 14 1 46305746 453092271
+checking 25 14 2 4
+exhausted 25 14 2 6804401 439244
+checking 25 14 3 4
+exhausted 25 14 3 47 0
+checking 25 14 4 4
+exhausted 25 14 4 0 0
+checking 26 13 3 1
+exhausted 26 13 3 0 0
+checking 26 14 1 4
+exhausted 26 14 1 12244720 47239098
+checking 26 14 2 4
+exhausted 26 14 2 6804401 439244
+checking 26 14 3 4
+exhausted 26 14 3 47 0
+checking 26 14 4 4
+exhausted 26 14 4 0 0
+COMPLETE 25 26 1dcd9b941fe7498696681dd11db939e61e2991f13cc98efdb549f3d58bf9cd16

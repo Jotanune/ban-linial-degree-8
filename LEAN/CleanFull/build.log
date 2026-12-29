@@ -1,0 +1,98 @@
+✔ [677/720] Built BLMachine
+✔ [701/945] Built Jump
+ℹ [885/945] Built Reflection
+info: ././././Reflection.lean:31:0: 'BanLinial.Reflection.closed_sound' depends on axioms: [propext, Quot.sound]
+info: ././././Reflection.lean:145:0: 'BanLinial.Reflection.H97.candidate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Reflection.lean:179:0: 'BanLinial.Reflection.H97.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Reflection.lean:291:0: 'BanLinial.Reflection.H97.options_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Reflection.lean:370:0: 'BanLinial.Reflection.H97.exhausted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [886/945] Built BanLinial
+ℹ [887/945] Built Cross
+info: ././././Cross.lean:144:0: 'BL.Cross.bound105' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Cross.lean:145:0: 'BL.Cross.crossing105' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Cross.lean:146:0: 'BL.Cross.sharp105' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [888/1001] Built Peel
+✔ [889/1001] Built BLMachine:c.o
+✔ [967/1049] Built BLMachine:shared
+✔ [968/1049] Built Profile
+✔ [969/1049] Built BLCert6
+✔ [970/1049] Built BLCert3
+✔ [971/1049] Built BLCert5
+✔ [972/1049] Built BLCert2
+✔ [973/1049] Built BLCert1
+✔ [974/1049] Built Extremal
+✔ [975/1049] Built Triangle
+✔ [976/1049] Built Small
+✔ [977/1049] Built Demands
+✔ [978/1049] Built Profiles
+✔ [979/1049] Built Active
+✔ [980/1049] Built Bridge
+✔ [981/1049] Built Layer
+✔ [982/1049] Built Transfer
+✔ [983/1049] Built Population
+✔ [984/1049] Built Root
+✔ [985/1049] Built OrderRows
+✔ [986/1049] Built Screen
+✔ [987/1049] Built FrameMatrix
+✔ [988/1049] Built Checker
+✔ [989/1049] Built Relabel
+✔ [990/1049] Built Symmetry
+✔ [991/1049] Built Flat
+ℹ [992/1049] Built Probe
+info: ././././Probe.lean:13:0: 'BL.Graph.rootLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [994/1049] Built Pruning
+✔ [995/1049] Built Propagation
+✔ [996/1049] Built Extension
+✔ [997/1049] Built Adjacent
+✔ [998/1049] Built Grid
+✔ [999/1049] Built Prefix
+✔ [1000/1049] Built Cycles
+✔ [1001/1049] Built Width
+✔ [1002/1049] Built SmallCheck
+✔ [1003/1049] Built P10Jump
+✔ [1004/1049] Built Adjust
+✔ [1005/1049] Built BLCert0
+✔ [1006/1049] Built Forest
+✔ [1007/1049] Built Sixteen
+✔ [1008/1049] Built Eleven
+✔ [1009/1049] Built BLCert4
+✔ [1010/1049] Built ElevenProof
+✔ [1011/1049] Built Transport16
+✔ [1012/1049] Built Frontier
+✔ [1013/1049] Built Mirror
+✔ [1014/1049] Built Split
+✔ [1015/1049] Built Intervals
+✔ [1016/1049] Built Excess
+✔ [1017/1049] Built NextRows
+✔ [1018/1049] Built Weighted
+✔ [1019/1049] Built Saturated
+✔ [1020/1049] Built TwoFree
+✔ [1021/1049] Built Incidence
+✔ [1022/1049] Built Parameters
+✔ [1023/1049] Built P10Bridge
+✔ [1024/1049] Built BLMask
+✔ [1025/1049] Built P10BridgeRows
+✔ [1026/1049] Built P10BridgeStep
+✔ [1027/1049] Built P10BridgeScreen
+✔ [1028/1049] Built P10BridgeInspect
+✔ [1030/1049] Built BLBits
+✔ [1031/1049] Built P10Projection
+✔ [1032/1049] Built BLBounds
+✔ [1033/1049] Built BLRoots
+✔ [1034/1049] Built BLScreen
+✔ [1035/1049] Built BLPrice
+✔ [1036/1049] Built BLDemand
+✔ [1037/1049] Built BLStep
+✔ [1038/1049] Built BLRows
+✔ [1039/1049] Built BLCover
+✔ [1040/1049] Built BLStream
+✔ [1041/1049] Built BLResults
+✔ [1042/1049] Built BLSeparate
+✔ [1043/1049] Built BLFinal
+✔ [1044/1049] Built BLStatement
+ℹ [1046/1049] Built MaskSample
+info: ././././MaskSample.lean:12:0: (true, true, true)
+info: ././././MaskSample.lean:13:0: (false, false, false, false)
+info: ././././MaskSample.lean:14:0: 'BL.Mask.accept_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1048/1049] Built BLCheckpoint
+Build completed successfully.

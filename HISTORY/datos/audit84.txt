@@ -1,0 +1,11 @@
+P84
+order visited pass
+6 1 1
+7 1 1
+8 13 13
+9 177 71
+10 682 261
+11 1727 401
+12 3062 600
+13 8666 0
+exhausted 14329 maxgap 9 second-degree moves 1684

@@ -1,0 +1,21 @@
+P88 pair
+order visited pass
+8 1 1
+9 2 2
+10 7 3
+11 4 0
+12 0 0
+13 0 0
+14 0 0
+exhausted 14 maxgap 6 second-degree moves 0
+P88 diamond
+order visited pass
+7 1 1
+8 4 4
+9 7 5
+10 5 1
+11 1 0
+12 0 0
+13 0 0
+14 0 0
+exhausted 18 maxgap 9 second-degree moves 0

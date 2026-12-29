@@ -1,0 +1,6 @@
+PASS 16..24 classes=30 jobs=54 survivors=0
+extension edge-count cases 178
+counts {'roots': 667, 'checkpoints': 8011, 'rows': 205051341, 'frames': 3195609, 'covers': 427254524}
+upper bounds per job {'fsteps': 79581625200000, 'rows': 2864938507200000, 'tested': 2592416190}
+raw sha256 569af6a3058eab5c6df3cc68c550acfe68593a4ecbcf928ab788de42909597fd
+PASS replay matches except for elapsed milliseconds and line endings

@@ -1,0 +1,2 @@
+Kernel sample B, 5948 bytes, RSS limit 4194304 KiB, time limit 90 s
+budget interruption, no proof obtained, elapsed 12.76 s, peak measured 4201924 KiB, exit -15

@@ -1,0 +1,311 @@
+'BL.Graph.exactTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.uniqueParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.adjacentCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.canExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.reachLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Arithmetic.cleared' depends on axioms: [propext]
+'BL.Arithmetic.jump4' depends on axioms: [propext, Quot.sound]
+'BL.Graph.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.minCoreVisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.vertexGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.expansionDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.oddExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.noCliqueFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.flatTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.rootGivenParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.residualLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.reachesP10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.coveredProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.layerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.componentExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.activeTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.profileCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.innerCounts' depends on axioms: [propext]
+'BL.Graph.inClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.transcript16' does not depend on any axioms
+'BL.Graph.transcript25' does not depend on any axioms
+'BL.Graph.rootLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.reducedSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.possibleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.indexedSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.checkerSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.rootExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.forceSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.doubleDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.singleDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.rowsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.marksBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.markedCoreImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.sizeGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.rootFromCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.realWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.twoBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.capBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.smallBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.triangleRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.frameMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.stepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.leastExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.shiftFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.lowJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BL.Graph.internal.{u} : {V : Type u} → [inst : DecidableEq V] → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} [DecidableEq V] G [Fintype V] => ∃ A, G.core A ∧ G.core Aᶜ
+def BL.Graph.regular8.{u} : {V : Type u} → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} G [Fintype V] => ∀ (x : V), G.deg Finset.univ x = 8
+'BL.Graph.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.optimalOriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanLinial.Reflection.closed_sound' depends on axioms: [propext, Quot.sound]
+'BanLinial.Reflection.H97.exhausted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanLinial.Reflection.H97.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BanLinial.Reflection.H97.options_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.kernel_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.branchesCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.scanSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.placesEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.countOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.choiceCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.agreePut' depends on axioms: [propext, Quot.sound]
+'BL.Graph.keepNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.extensionSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.separatedCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.componentForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.activeCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Cross.bound105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Cross.crossing105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Cross.sharp105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.firstDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.orderedKind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.frameOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.bitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.rowOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.generatePrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.frameGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.typeVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.reachesMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.pullBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.pullReg' depends on axioms: [propext, Quot.sound]
+'BL.OrderRows.sumNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.seedRealized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.OrderRows.smallSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.eightCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.addFive16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.tenLowIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.sixteenShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.checkSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.merge' depends on axioms: [propext]
+'BL.Eleven.no4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.no5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.orderedDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Eleven.order16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.gridChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.chainExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.borderSparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.gridCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.belowStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.aboveStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.crossingPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.triangleCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.crossingSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.numberedReg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.numberedBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.internal16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem BL.internal16.{u} : ∀ {V : Type u} [inst : DecidableEq V] [inst_1 : Fintype V] (G : BL.Graph V),
+  G.regular8 → Fintype.card V = 16 → G.internal :=
+fun {V} [DecidableEq V] [Fintype V] G reg n =>
+  let p := (Fintype.equivFin V).symm;
+  let_fun r := BL.numberedReg G reg p;
+  let_fun v :=
+    BL.Eleven.order16 (BL.numbered G p) r
+      (Eq.mpr (id (congrArg (fun x => x = 16) (Fintype.card_fin (Fintype.card V)))) n);
+  (BL.Graph.equivalence G reg).mpr (BL.numberedBack G p ((BL.Graph.equivalence (BL.numbered G p) r).mp v))
+'BL.Uniform.Mirror.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.mirrorIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.uniformCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.projectRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rootSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.twoRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rootRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.firstSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.passSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.peelLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.layerWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.leftWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.transferWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.crossingSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.width125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.terminalSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.dropTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.reduceWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.forestBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.ringExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.forestAttach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.ringCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.forestContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.internal126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.finiteResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+BL.internal126.{u} {V : Type u} [Fintype V] [DecidableEq V] (G : BL.Graph V) (reg : G.regular8)
+  (n : 126 ≤ Fintype.card V) : G.internal
+BL.finiteResidual.{u} {V : Type u} [Fintype V] [DecidableEq V] (G : BL.Graph V) (reg : G.regular8)
+  (lb : 16 ≤ Fintype.card V) (bad : ¬G.internal) :
+  let n := Fintype.card V;
+  let H := BL.numbered G (Fintype.equivFin V).symm;
+  17 ≤ n ∧
+    n ≤ 125 ∧
+      H.regular8 ∧
+        ¬H.packing ∧
+          ((n ≤ 26 ∧ ∀ (plan : BL.OrderRows.Plans), BL.OrderRows.checkOrder plan n = false) ∨
+            27 ≤ n ∧ (BL.ParamGap H ∨ BL.Uniform.twoCases (n % 2)))
+'BL.Graph.terminalOr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.inactiveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.trimLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.terminal14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.terminal13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.frameExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.orderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.packing126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.inactiveWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.weightedLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.weightedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.lossNumerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.width105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.intervalNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.maskSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.intervalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.listedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.masks06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.masks07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.masks16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.masks17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rowsCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.finiteRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+BL.Uniform.finiteRows.{u} {V : Type u} [Fintype V] [DecidableEq V] (G : BL.Graph V) (reg : G.regular8)
+  (lb : 16 ≤ Fintype.card V) (bad : ¬G.internal) :
+  let n := Fintype.card V;
+  let H := BL.numbered G (Fintype.equivFin V).symm;
+  17 ≤ n ∧
+    n ≤ 125 ∧
+      H.regular8 ∧
+        ¬H.packing ∧
+          ((n ≤ 26 ∧ ∀ (plan : BL.OrderRows.Plans), BL.OrderRows.checkOrder plan n = false) ∨
+            27 ≤ n ∧ (BL.ParamGap H ∨ BL.Uniform.remainingRows (n % 2)))
+'BL.internal106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.residual105' depends on axioms: [propext, Classical.choice, Quot.sound]
+BL.internal106.{u} {V : Type u} [Fintype V] [DecidableEq V] (G : BL.Graph V) (reg : G.regular8)
+  (n : 106 ≤ Fintype.card V) : G.internal
+BL.residual105.{u} {V : Type u} [Fintype V] [DecidableEq V] (G : BL.Graph V) (reg : G.regular8)
+  (lb : 16 ≤ Fintype.card V) (bad : ¬G.internal) :
+  let n := Fintype.card V;
+  let H := BL.numbered G (Fintype.equivFin V).symm;
+  17 ≤ n ∧
+    n ≤ 105 ∧
+      H.regular8 ∧
+        ¬H.packing ∧
+          ((n ≤ 26 ∧ ∀ (plan : BL.OrderRows.Plans), BL.OrderRows.checkOrder plan n = false) ∨
+            27 ≤ n ∧ (BL.ParamGap H ∨ BL.Uniform.remainingRows (n % 2)))
+'BL.Graph.coverCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.satPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.satSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.satCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.satCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.terminal10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.frameSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.noLarge105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.sevenBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.nearWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.incidence61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.sixJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.firstLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.nextLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.jumpThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.smallParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.p10SmallRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Graph.p10InspectPossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.pop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Model.excess_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.least_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.root_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.toTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Range.capBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Model.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Model.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Live.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Refuted.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.accept_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.excluded2' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.excluded3' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.Range.fourPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.Model.pricedErase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.excluded5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.excluded6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.excluded4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.normalParameters' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.noParamGap' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.twoRemaining' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.excluded0' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.excluded1' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.Mask.Model.unite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.maskCover_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Mask.visit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BL.banLinial : BL.Target
+theorem BL.banLinial.{u} : BL.Target :=
+BL.Mask.twoRemaining (fun {V} [DecidableEq V] [Fintype V] => BL.Mask.excluded0) fun {V} [DecidableEq V] [Fintype V] =>
+  BL.Mask.excluded1
+def BL.Graph.core.{u} : {V : Type u} → BL.Graph V → Finset V → Prop :=
+fun {V} G S => S.Nonempty ∧ ∀ x ∈ S, 4 ≤ G.deg S x
+def BL.Graph.internal.{u} : {V : Type u} → [inst : DecidableEq V] → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} [DecidableEq V] G [Fintype V] => ∃ A, G.core A ∧ G.core Aᶜ
+def BL.Graph.regular8.{u} : {V : Type u} → BL.Graph V → [inst : Fintype V] → Prop :=
+fun {V} G [Fintype V] => ∀ (x : V), G.deg Finset.univ x = 8
+def BL.Graph.deg.{u} : {V : Type u} → BL.Graph V → Finset V → V → ℕ :=
+fun {V} G S x => ∑ y ∈ S, G.adj x y
+BL.internal_of_relation.{u} {V : Type u} [Finite V] (R : V → V → Prop) (hR : Symmetric R) (hloop : Irreflexive R)
+  (hdeg : ∀ (x : V), {y | R x y}.ncard = 8) (hn : 16 ≤ Nat.card V) :
+  ∃ A B,
+    A.Nonempty ∧
+      B.Nonempty ∧
+        Disjoint A B ∧
+          A ∪ B = Set.univ ∧ (∀ x ∈ A, 4 ≤ {y | y ∈ A ∧ R x y}.ncard) ∧ ∀ x ∈ B, 4 ≤ {y | y ∈ B ∧ R x y}.ncard
+'BL.internal_of_relation' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+def BL.Target.{u} : Prop :=
+∀ (V : Type u) [inst : Fintype V] [inst_1 : DecidableEq V] (G : BL.Graph V),
+  G.regular8 → 16 ≤ Fintype.card V → G.internal
+BL.viaCheckpoint : BL.Target
+theorem BL.viaCheckpoint.{u} : BL.Target :=
+fun V [Fintype V] [DecidableEq V] G reg lb =>
+  Classical.byContradiction fun bad =>
+    And.casesOn (BL.residual105 G reg lb bad) fun lo right =>
+      And.casesOn right fun hi right =>
+        And.casesOn right fun r right =>
+          And.casesOn right fun b right =>
+            Or.casesOn right (fun a => bad (BL.internal17_26 G reg lo a.left)) fun h =>
+              And.casesOn h fun left right =>
+                Or.casesOn right (fun gap => BL.Mask.noParamGap (BL.numbered G (Fintype.equivFin V).symm) r b lo hi gap)
+                  fun rows => BL.Uniform.noRemainingRows (Fintype.card V % 2) rows
+'Lean.reduceBool' depends on axioms: [Lean.trustCompiler]
+'BL.Uniform.rows06_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rows07_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rows16_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.rows17_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.toLive5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BL.Uniform.noRemainingRows' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.internal17_26' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.viaCheckpoint' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'BL.banLinial' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

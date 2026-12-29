@@ -1,0 +1,10 @@
+BL.banLinial closure 9471 project 2094 project modules 62
+BL.internal_of_relation closure 11041 project 2095 project modules 63
+BL.viaCheckpoint closure 10361 project 2751 project modules 73
+BL.Mask.noParamGap closure 6796 project 964 project modules 46
+BL.internal17_26 closure 7734 project 1371 project modules 50
+BL.Uniform.noRemainingRows closure 7762 project 1412 project modules 54
+All transitive axioms including opaque bodies Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext
+Proof without native leaves Classical.choice, Quot.sound, propext
+Native proof sites BL.Mask.accepted0, BL.Mask.accepted1, BL.Mask.accepted2, BL.Mask.accepted3, BL.Mask.accepted4, BL.Mask.accepted5, BL.Mask.accepted6
+Checked the declaration graph and inspection report.

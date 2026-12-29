@@ -1,0 +1,39 @@
+P87 1
+order visited pass
+6 1 1
+7 3 3
+8 28 28
+9 348 175
+10 1562 484
+11 3613 649
+12 5394 96
+13 406 0
+14 0 0
+15 0 0
+exhausted 11355 maxgap 7 second-degree moves 0
+P87 2
+order visited pass
+6 1 1
+7 8 8
+8 151 142
+9 2497 1341
+10 15170 3444
+11 24402 1988
+12 15247 344
+13 2498 0
+14 0 0
+15 0 0
+exhausted 59974 maxgap 7 second-degree moves 0
+P87 3
+order visited pass
+6 1 1
+7 8 8
+8 114 108
+9 2116 1197
+10 14756 4016
+11 44088 4603
+12 48192 2042
+13 17501 219
+14 2442 4
+15 4 0
+exhausted 129222 maxgap 8 second-degree moves 0

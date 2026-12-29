@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and its reproducibility materials."
+title: "Internal Partitions of 8-Regular Graphs"
+type: software
+version: "1.0"
+repository-code: "https://github.com/Jotanune/ban-linial-degree-8"
+authors:
+  - given-names: "Javier"
+    family-names: "Núñez Gallego-Albertos"
+    orcid: "https://orcid.org/0009-0001-1465-8730"
+abstract: "A manuscript, a formalization in Lean 4 and its supporting certificates for the degree-eight case of the internal partition problem."
+keywords:
+  - graph theory
+  - internal partitions
+  - regular graphs
+  - Lean 4

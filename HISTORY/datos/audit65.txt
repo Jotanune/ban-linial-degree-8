@@ -1,0 +1,10 @@
+t=0 B=0 Z=0 labelled=1 forms=1 min=38 masks=() children=(2, 2, 2) (free,K,Kprime,D)=((2, 2, 2), 0, 0, 30)
+TOTAL t=0 labelled=1 forms=1 lower=38 upper=28 difference=10
+t=1 B=1 Z=0 labelled=11 forms=11 min=35 masks=(9,) children=(1, 2, 2, 4) (free,K,Kprime,D)=((0, 2, 2, 2), 2, 6, 22)
+TOTAL t=1 labelled=11 forms=11 lower=35 upper=28 difference=7
+t=2 B=2 Z=0 labelled=265 forms=145 min=36 masks=(9, 18) children=(1, 1, 2, 4, 4) (free,K,Kprime,D)=((0, 0, 2, 2, 2), 4, 8, 18)
+t=2 B=0 Z=1 labelled=32 forms=32 min=48 masks=(31,) children=(1, 1, 1, 4, 4) (free,K,Kprime,D)=((0, 0, 0, 4, 4), 0, 8, 32)
+TOTAL t=2 labelled=297 forms=177 lower=36 upper=28 difference=8
+t=3 B=3 Z=0 labelled=10799 forms=2125 min=36 masks=(9, 10, 48) children=(1, 1, 2, 3, 4, 4) (free,K,Kprime,D)=((0, 0, 2, 0, 1, 2), 4, 8, 13)
+t=3 B=1 Z=1 labelled=1408 forms=1408 min=42 masks=(24, 63) children=(1, 1, 1, 3, 3, 4) (free,K,Kprime,D)=((0, 0, 1, 0, 1, 4), 0, 8, 22)
+TOTAL t=3 labelled=12207 forms=3533 lower=36 upper=28 difference=8
